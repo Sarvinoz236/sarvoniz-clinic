@@ -1880,6 +1880,7 @@
                       <td>${statusPill(a.status)}</td>
                       <td>
                         <div class="table-actions">
+                          ${['planned', 'ongoing'].includes(a.status) ? `<button class="icon-btn" onclick="completeAppointment('${a.id}')" title="Qabulni yakunlash" aria-label="Qabulni yakunlash">${icon('check', 15)}</button>` : ''}
                           <button class="icon-btn" onclick="openAppointmentView('${a.id}')" title="Ko‘rish">${icon('eye', 15)}</button>
                           <button class="icon-btn" onclick="openAppointmentModal('${a.id}')" title="Tahrirlash">${icon('edit', 15)}</button>
                           <button class="icon-btn danger" onclick="deleteAppointment('${a.id}')" title="O‘chirish">${icon('trash', 15)}</button>

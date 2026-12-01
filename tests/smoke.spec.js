@@ -73,6 +73,12 @@ test('yangi qabul rejalashtiriladi', async ({ page }) => {
   await expect(page.locator('.toast')).toContainText('Yangi qabul rejalashtirildi');
   const after = await page.locator('.filter-tab.active .count').innerText();
   expect(Number(after)).toBe(Number(before) + 1);
+
+  await page.getByRole('button', { name: 'Keyingi' }).click();
+  const row = page.locator('tbody tr').filter({ hasText: '18:30' }).first();
+  await row.getByRole('button', { name: 'Qabulni yakunlash' }).click();
+  await expect(page.locator('.toast').last()).toContainText('Qabul yakunlangan deb belgilandi');
+  await expect(row).toContainText('Yakunlangan');
 });
 
 test('bemor kartasi va tashxis tarixi ochiladi', async ({ page }) => {
