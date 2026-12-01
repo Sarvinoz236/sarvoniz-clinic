@@ -650,19 +650,18 @@ await shot('12-git-flow.png', {
       <p class="sub">feature/appointments branch’i main’dan ajratiladi, PR orqali ko‘rib chiqiladi va testlardan keyin merge qilinadi.</p>
       <div class="flow-canvas">
         <div class="lane feature"><span class="lane-label" style="left:-270px">feature/appointments</span>
-          <span class="commit blue" style="left:350px"></span><span class="commit-label" style="left:350px"><b>c1</b>forma</span>
-          <span class="commit blue" style="left:480px"></span><span class="commit-label" style="left:480px"><b>c2</b>validatsiya</span>
-          <span class="commit blue" style="left:610px"></span><span class="commit-label" style="left:610px"><b>c3</b>testlar</span>
+          <span class="commit blue" style="left:350px"></span><span class="commit-label" style="left:350px"><b>c1</b>tugma</span>
+          <span class="commit blue" style="left:510px"></span><span class="commit-label" style="left:510px"><b>c2</b>test</span>
         </div>
         <div class="lane main"><span class="lane-label">main</span>
           <span class="commit" style="left:30px"></span><span class="commit-label" style="left:30px"><b>c0</b>boshlanish</span>
           <span class="commit" style="left:300px"></span><span class="commit-label" style="left:300px"><b>base</b>main</span>
-          <span class="commit green" style="left:735px"></span><span class="commit-label" style="left:735px"><b>merge</b>PR #12</span>
+          <span class="commit green" style="left:735px"></span><span class="commit-label" style="left:735px"><b>merge</b>PR #1</span>
           <span class="commit" style="left:950px"></span><span class="commit-label" style="left:950px"><b>CI</b>8/8 ✓</span>
         </div>
         <div class="connector" style="left:300px;top:115px;height:115px"></div>
         <div class="connector" style="left:735px;top:115px;height:115px"></div>
-        <div class="pr-box"><b>PR #12 · Qabul moduli</b><span>2 fayl · +186 / −24 · 3 commit</span><span class="pr-badge">Review: 1 izoh hal qilindi</span></div>
+        <div class="pr-box"><b>PR #1 · Tezkor yakunlash</b><span>4 fayl · +9 / −2 · 2 commit</span><span class="pr-badge">Review: 4 band tasdiqlandi</span></div>
         <div class="merge-badge"><b>Merge commit</b> · CI 8/8 ✓</div>
       </div>
       <div class="note-row"><div class="note-card"><b>Qoida 1.</b> Har bir feature alohida branch’da; main’ga to‘g‘ridan-to‘g‘ri push qilinmaydi.</div><div class="note-card"><b>Qoida 2.</b> PR kamida bitta review va yashil CI’dan keyin merge qilinadi.</div><div class="note-card"><b>Qoida 3.</b> Commit xabari feat/fix/test prefiksi bilan yoziladi.</div></div>

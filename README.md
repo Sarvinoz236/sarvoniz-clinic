@@ -6,7 +6,11 @@
 
 ## Demo
 
-**GitHub Pages:** `DEMO_URL_PLACEHOLDER`
+**GitHub Pages:** [https://Sarvinoz236.github.io/sarvoniz-clinic/](https://Sarvinoz236.github.io/sarvoniz-clinic/)
+
+[![CI](https://github.com/Sarvinoz236/sarvoniz-clinic/actions/workflows/ci.yml/badge.svg)](https://github.com/Sarvinoz236/sarvoniz-clinic/actions/workflows/ci.yml)
+[![GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-0f766e)](https://Sarvinoz236.github.io/sarvoniz-clinic/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0f766e)](LICENSE)
 
 > Demo ma’lumotlari brauzer xotirasida saqlanadi. Yangi qabul, bemor yoki tashxis qo‘shsangiz, ular shu brauzerda saqlanib qoladi.
 
@@ -33,6 +37,9 @@
 | CI | GitHub Actions, html-validate, Playwright |
 
 Loyiha ataylab bitta `index.html` faylda qurilgan: tashqi CDN yoki serverga bog‘liqlik yo‘q, faylni kompyuterdan ochish ham mumkin.
+
+**Repozitoriy:** [github.com/Sarvinoz236/sarvoniz-clinic](https://github.com/Sarvinoz236/sarvoniz-clinic)  
+**Reliz:** [v1.0.0](https://github.com/Sarvinoz236/sarvoniz-clinic/releases/tag/v1.0.0)
 
 ## Mahalliy ishga tushirish
 
@@ -89,7 +96,8 @@ npx html-validate index.html
 
 **NIZOMADDINOVA SARVINOZ RO‘ZMAT QIZI**  
 KIDT yo‘nalishi, masofaviy 236-guruh  
-Abu Rayhon Beruniy nomidagi Urganch davlat universiteti
+Abu Rayhon Beruniy nomidagi Urganch davlat universiteti  
+GitHub: [@Sarvinoz236](https://github.com/Sarvinoz236)
 
 ## Litsenziya
 
