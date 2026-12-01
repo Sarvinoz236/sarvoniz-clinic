@@ -1,0 +1,14 @@
+Issue Type,Issue key,Summary,Description,Priority,Story Points,Sprint,Status,Epic
+Story,CLN-1,Bemorlar ro‘yxati va qidiruv,Bemorlarni ism telefon va ID bo‘yicha qidirish,Must,3,Sprint 1,Done,Bemorlar
+Story,CLN-2,Yangi bemor qo‘shish,Ism familiya telefon tug‘ilgan sana bilan karta yaratish,Must,5,Sprint 1,Done,Bemorlar
+Story,CLN-3,Bemor kartasi va tashrif tarixi,Tashxislar va qabullar tarixini ko‘rish,Must,3,Sprint 1,In Review,Bemorlar
+Story,CLN-4,Qabulni rejalashtirish,Bemor shifokor xizmat sana va vaqtni tanlash,Must,5,Sprint 1,In Progress,Qabullar
+Story,CLN-5,Qabul holatini yangilash,Yakunlash va bekor qilish,Must,3,Sprint 1,In Progress,Qabullar
+Story,CLN-6,Shifokorlar katalogi,Kartalar filtr va CRUD,Must,5,Sprint 1,Ready,Shifokorlar
+Story,CLN-7,ICD-10 tashxis qo‘shish,Tashxis kodi nomi sana va holati,Must,8,Sprint 2,Backlog,Tashxislar
+Story,CLN-8,Xizmatlar narxini boshqarish,Narx davomiylik va faollik,Should,5,Sprint 2,Backlog,Xizmatlar
+Story,CLN-9,Dashboard ko‘rsatkichlari,4 stat karta va 7 kunlik grafik,Should,5,Sprint 2,Backlog,Dashboard
+Story,CLN-10,Qabullarni filtrlash,Holat shifokor va matn bo‘yicha,Should,3,Sprint 2,Backlog,Qabullar
+Story,CLN-11,CSV hisobot,Joriy filtr bo‘yicha fayl yuklash,Could,5,Sprint 3,Backlog,Hisobotlar
+Story,CLN-12,JSON zaxira va import,Ma’lumotlarni eksport va tiklash,Could,5,Sprint 3,Backlog,Sozlamalar
+Story,CLN-13,Mobil moslashuv,Menyu jadval va modal 320–820 px,Should,5,Sprint 3,Backlog,UI

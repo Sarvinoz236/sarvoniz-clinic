@@ -1,0 +1,9 @@
+ID,Risk,Probability,Impact,Score,Strategy,Mitigation,Owner,Status
+R1,Ma’lumot yo‘qolishi,4,5,20,Mitigate,Har hafta JSON eksport va import testi,Administrator,Closed
+R2,Talablar o‘zgarishi,5,4,20,Mitigate,Sprint review va change log,Product Owner,Monitoring
+R3,LocalStorage limiti,4,2,8,Accept,Demo hajmini cheklash va arxivlash,Administrator,Monitoring
+R4,GitHub Pages kechikishi,4,4,16,Avoid,2 kun zaxira va lokal demo,Developer,Closed
+R5,Testlar beqarorligi,3,3,9,Mitigate,Deterministik seed va trace,Developer,Closed
+R6,Token scope yetishmasligi,3,4,12,Mitigate,repo + workflow ruxsatlari,Developer,Monitoring
+R7,Brauzer mosligi,2,2,4,Accept,Chrome Firefox Edge testi,Tester,Monitoring
+R8,Vaqt yetishmovchiligi,2,3,6,Mitigate,MoSCoW va sprint bo‘lish,Product Owner,Monitoring

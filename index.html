@@ -1,0 +1,3144 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sarvoniz Clinic — shifokorlar, bemorlar, qabullar, tashxislar va tibbiy xizmatlarni boshqarish uchun yagona sahifali web ilova.">
+  <meta name="theme-color" content="#0b2b33">
+  <title>Sarvoniz Clinic — Klinika boshqaruv tizimi</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Cpath d='M32 15v34M15 32h34' stroke='white' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f4f7f8;
+      --surface: #ffffff;
+      --surface-2: #f8fbfb;
+      --surface-3: #eef4f4;
+      --ink: #142a30;
+      --ink-2: #29434a;
+      --muted: #6d8187;
+      --muted-2: #91a1a5;
+      --line: #e2eaec;
+      --line-strong: #cfdcdf;
+      --brand: #0f766e;
+      --brand-dark: #0a5b55;
+      --brand-soft: #e4f3f0;
+      --brand-soft-2: #d4ece7;
+      --accent: #d99021;
+      --accent-soft: #fcf2df;
+      --danger: #c94b4b;
+      --danger-soft: #fbeaea;
+      --blue: #3b6fa8;
+      --blue-soft: #e9f1f9;
+      --purple: #7c5aa6;
+      --purple-soft: #f1ebf8;
+      --sidebar: #0b2b33;
+      --sidebar-2: #0f3740;
+      --sidebar-text: #b7c9cc;
+      --shadow-sm: 0 1px 2px rgba(17, 44, 51, .04), 0 6px 18px rgba(17, 44, 51, .035);
+      --shadow-md: 0 14px 36px rgba(17, 44, 51, .10);
+      --shadow-lg: 0 28px 70px rgba(9, 34, 40, .22);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --sidebar-w: 258px;
+      --topbar-h: 76px;
+      --font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body.modal-open { overflow: hidden; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--brand); }
+    ::selection { background: #b9e2db; color: #073e3a; }
+
+    .app { min-height: 100vh; }
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--sidebar-w);
+      background:
+        radial-gradient(420px 260px at -20% 0%, rgba(30, 125, 118, .30), transparent 70%),
+        linear-gradient(180deg, var(--sidebar) 0%, #082229 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 16px 16px;
+      z-index: 60;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,.18) transparent;
+    }
+    .sidebar::-webkit-scrollbar { width: 5px; }
+    .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 4px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 8px 24px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #1aa79c, #0b675f);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255,255,255,.25);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      position: relative;
+    }
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      background: #fff;
+      border-radius: 3px;
+    }
+    .brand-mark::before { width: 20px; height: 6px; }
+    .brand-mark::after { width: 6px; height: 20px; }
+    .brand-name { font-size: 17px; font-weight: 700; letter-spacing: -.2px; line-height: 1.1; }
+    .brand-sub { display: block; margin-top: 4px; font-size: 10px; font-weight: 600; letter-spacing: 1.45px; text-transform: uppercase; color: #79bdb6; }
+    .nav-section { margin-bottom: 22px; }
+    .nav-label {
+      padding: 0 12px 8px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #62888e;
+    }
+    .nav-list { display: flex; flex-direction: column; gap: 3px; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 43px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--sidebar-text);
+      text-align: left;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      position: relative;
+      transition: background .16s ease, color .16s ease, transform .16s ease;
+    }
+    .nav-item svg { width: 18px; height: 18px; flex: 0 0 auto; opacity: .9; }
+    .nav-item:hover { background: rgba(255,255,255,.065); color: #fff; }
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(31, 160, 149, .24), rgba(31, 160, 149, .10));
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(68, 189, 177, .12);
+    }
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 3px;
+      border-radius: 3px;
+      background: #46c1b6;
+    }
+    .nav-item.active svg { color: #61d4c8; opacity: 1; }
+    .nav-badge {
+      margin-left: auto;
+      min-width: 21px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 7px;
+      background: rgba(255,255,255,.1);
+      color: #d7e6e8;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-item.active .nav-badge { background: rgba(70, 193, 182, .22); color: #a8ebe3; }
+    .sidebar-spacer { flex: 1; min-height: 18px; }
+    .sidebar-card {
+      margin: 6px 4px 16px;
+      padding: 14px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.035));
+      border: 1px solid rgba(255,255,255,.07);
+    }
+    .sidebar-card-top { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; color: #d8e6e7; }
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #4fd1a5;
+      box-shadow: 0 0 0 4px rgba(79, 209, 165, .12);
+      animation: pulse 2.4s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(79, 209, 165, .10); }
+      50% { box-shadow: 0 0 0 7px rgba(79, 209, 165, .03); }
+    }
+    .sidebar-card p { margin: 7px 0 0; font-size: 10.5px; line-height: 1.45; color: #759ba0; }
+    .sidebar-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 8px 4px;
+      border-top: 1px solid rgba(255,255,255,.07);
+    }
+    .sidebar-user .avatar { width: 34px; height: 34px; font-size: 11px; }
+    .sidebar-user-name { font-size: 12px; font-weight: 600; color: #eef7f7; }
+    .sidebar-user-role { font-size: 10px; color: #73999e; margin-top: 1px; }
+    .sidebar-version { margin-left: auto; font-size: 9px; color: #4f747a; }
+
+    .main {
+      margin-left: var(--sidebar-w);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      height: var(--topbar-h);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 0 30px;
+      background: rgba(244, 247, 248, .84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(218, 229, 231, .78);
+    }
+    .icon-btn {
+      width: 38px; height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.7);
+      color: var(--ink-2);
+      display: inline-grid;
+      place-items: center;
+      transition: .15s ease;
+      flex: 0 0 auto;
+    }
+    .icon-btn:hover { background: #fff; border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
+    .menu-toggle { display: none; }
+    .topbar-search {
+      position: relative;
+      width: min(430px, 38vw);
+      flex: 0 1 430px;
+    }
+    .topbar-search svg {
+      position: absolute;
+      left: 13px; top: 50%;
+      transform: translateY(-50%);
+      width: 17px; height: 17px;
+      color: var(--muted-2);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.78);
+      padding: 0 58px 0 40px;
+      color: var(--ink);
+      outline: none;
+      transition: .18s ease;
+    }
+    .search-input::placeholder { color: #8fa1a6; }
+    .search-input:focus { background: #fff; border-color: #93c8c2; box-shadow: 0 0 0 3px rgba(15, 118, 110, .08); }
+    .search-kbd {
+      position: absolute;
+      right: 10px; top: 50%;
+      transform: translateY(-50%);
+      border: 1px solid var(--line);
+      background: #f7fafb;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: .3px;
+      pointer-events: none;
+    }
+    .search-results {
+      position: absolute;
+      left: 0; right: 0; top: calc(100% + 8px);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      padding: 7px;
+      max-height: 360px;
+      overflow: auto;
+      display: none;
+      z-index: 90;
+    }
+    .search-results.open { display: block; }
+    .search-group-label { padding: 8px 10px 5px; font-size: 9.5px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--muted-2); }
+    .search-result {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      text-align: left;
+      color: var(--ink);
+    }
+    .search-result:hover { background: var(--surface-2); }
+    .search-result .avatar { width: 30px; height: 30px; font-size: 10px; }
+    .search-result-title { font-size: 12px; font-weight: 600; }
+    .search-result-sub { font-size: 10.5px; color: var(--muted); }
+    .search-empty { padding: 18px 12px; text-align: center; color: var(--muted); font-size: 12px; }
+    .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 11px; }
+    .topbar-date {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 4px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .topbar-date svg { width: 16px; height: 16px; color: var(--muted-2); }
+    .notif-wrap { position: relative; }
+    .notif-dot {
+      position: absolute;
+      top: 8px; right: 8px;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #e26565;
+      border: 1.5px solid #fff;
+    }
+    .notif-panel {
+      position: absolute;
+      right: 0; top: calc(100% + 10px);
+      width: 330px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      padding: 8px;
+      display: none;
+      z-index: 95;
+    }
+    .notif-panel.open { display: block; animation: dropIn .16s ease; }
+    @keyframes dropIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
+    .notif-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 10px; }
+    .notif-head strong { font-size: 13px; }
+    .notif-head span { font-size: 10px; color: var(--brand); font-weight: 600; }
+    .notif-item { display: flex; gap: 10px; padding: 10px; border-radius: 10px; }
+    .notif-item:hover { background: var(--surface-2); }
+    .notif-icon { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; flex: 0 0 auto; background: var(--brand-soft); color: var(--brand); }
+    .notif-icon.warn { background: var(--accent-soft); color: var(--accent); }
+    .notif-text { font-size: 11.5px; line-height: 1.45; color: var(--ink-2); }
+    .notif-text b { font-weight: 600; color: var(--ink); }
+    .notif-time { margin-top: 2px; font-size: 10px; color: var(--muted-2); }
+    .profile-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 7px 4px 4px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255,255,255,.72);
+      margin-left: 3px;
+    }
+    .profile-chip .avatar { width: 32px; height: 32px; font-size: 10px; border-radius: 9px; }
+    .profile-name { font-size: 11.5px; font-weight: 600; line-height: 1.15; }
+    .profile-role { font-size: 9.5px; color: var(--muted); margin-top: 2px; }
+    .profile-chip svg { width: 14px; height: 14px; color: var(--muted-2); }
+
+    .content {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 28px 30px 46px;
+      flex: 1;
+    }
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .page-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 7px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--brand);
+    }
+    .page-eyebrow::before { content: ""; width: 16px; height: 2px; border-radius: 2px; background: var(--brand); }
+    h1 { margin: 0; font-size: clamp(24px, 2.2vw, 31px); line-height: 1.18; letter-spacing: -.9px; font-weight: 700; }
+    .page-head p { margin: 7px 0 0; color: var(--muted); font-size: 13px; max-width: 650px; }
+    .page-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; padding-top: 9px; }
+    .btn {
+      height: 40px;
+      padding: 0 15px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: .15s ease;
+    }
+    .btn svg { width: 16px; height: 16px; }
+    .btn:hover { border-color: var(--line-strong); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+    .btn.primary {
+      background: linear-gradient(180deg, #12837a, #0d6c65);
+      border-color: #0d6c65;
+      color: #fff;
+      box-shadow: 0 7px 16px rgba(15, 118, 110, .20);
+    }
+    .btn.primary:hover { background: linear-gradient(180deg, #149087, #0b625c); box-shadow: 0 9px 20px rgba(15, 118, 110, .26); }
+    .btn.soft { background: var(--brand-soft); border-color: transparent; color: var(--brand-dark); }
+    .btn.danger { color: var(--danger); }
+    .btn.danger:hover { background: var(--danger-soft); border-color: #f0caca; }
+    .btn.sm { height: 34px; padding: 0 11px; font-size: 11.5px; border-radius: 9px; }
+    .btn.icon-only { width: 34px; padding: 0; }
+    .btn.icon-only svg { width: 15px; height: 15px; }
+    .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 19px 20px 0;
+    }
+    .card-title { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: -.15px; }
+    .card-sub { margin: 3px 0 0; font-size: 11px; color: var(--muted); }
+    .card-link {
+      border: 0; background: transparent; color: var(--brand);
+      font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 0;
+    }
+    .card-link svg { width: 13px; height: 13px; }
+    .card-body { padding: 18px 20px 20px; }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 17px 17px 15px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .stat-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(17,44,51,.07); }
+    .stat-card::after {
+      content: "";
+      position: absolute;
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      right: -38px; top: -42px;
+      background: var(--stat-soft, var(--brand-soft));
+      opacity: .55;
+    }
+    .stat-top { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
+    .stat-label { font-size: 10.5px; font-weight: 600; letter-spacing: .35px; text-transform: uppercase; color: var(--muted); }
+    .stat-icon {
+      width: 37px; height: 37px; border-radius: 10px;
+      display: grid; place-items: center;
+      background: var(--stat-soft, var(--brand-soft));
+      color: var(--stat-color, var(--brand));
+    }
+    .stat-icon svg { width: 18px; height: 18px; }
+    .stat-value { margin: 10px 0 0; font-size: 25px; font-weight: 700; letter-spacing: -.9px; line-height: 1.1; position: relative; z-index: 1; }
+    .stat-meta { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 10.5px; color: var(--muted); }
+    .trend { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; color: var(--brand); }
+    .trend svg { width: 12px; height: 12px; }
+    .trend.down { color: var(--danger); }
+    .trend.neutral { color: var(--muted); }
+
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(320px, .85fr); gap: 16px; margin-bottom: 16px; }
+    .dashboard-grid.equal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .chart-card .card-body { padding-top: 10px; }
+    .chart-svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .chart-svg text { font-family: var(--font); }
+    .chart-legend { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 10.5px; color: var(--muted); }
+    .legend-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+    .chart-toolbar { display: flex; gap: 6px; }
+    .segmented { display: inline-flex; padding: 3px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px; }
+    .segmented button { border: 0; background: transparent; padding: 5px 9px; border-radius: 6px; color: var(--muted); font-size: 10px; font-weight: 600; }
+    .segmented button.active { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(17,44,51,.10); }
+
+    .schedule-list { display: flex; flex-direction: column; }
+    .schedule-item { display: flex; align-items: center; gap: 11px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+    .schedule-item:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .schedule-time {
+      width: 46px;
+      flex: 0 0 46px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      letter-spacing: -.1px;
+    }
+    .schedule-line { width: 2px; height: 30px; border-radius: 2px; background: var(--brand-soft-2); flex: 0 0 auto; }
+    .schedule-main { min-width: 0; flex: 1; }
+    .schedule-name { font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .schedule-sub { margin-top: 2px; font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .schedule-item .avatar { width: 30px; height: 30px; font-size: 9.5px; }
+    .schedule-status { flex: 0 0 auto; }
+
+    .doctor-mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .doctor-mini {
+      display: flex; align-items: center; gap: 9px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface-2);
+    }
+    .doctor-mini .avatar { width: 34px; height: 34px; font-size: 10px; }
+    .doctor-mini-name { font-size: 10.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .doctor-mini-sub { margin-top: 2px; font-size: 9.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .doctor-mini .online-dot { width: 7px; height: 7px; border-radius: 50%; background: #43b894; margin-left: auto; flex: 0 0 auto; box-shadow: 0 0 0 3px #e7f7f1; }
+    .doctor-mini .online-dot.off { background: #b6c3c6; box-shadow: 0 0 0 3px #eef2f3; }
+
+    .table-card { overflow: hidden; }
+    .table-card .card-head { padding-bottom: 14px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      padding: 10px 18px;
+      background: #f8fafb;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: .9px;
+      text-transform: uppercase;
+      color: var(--muted-2);
+      white-space: nowrap;
+    }
+    td { padding: 12px 18px; border-bottom: 1px solid var(--line); font-size: 12px; vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr { transition: background .12s ease; }
+    tbody tr:hover { background: #fbfdfd; }
+    .table-person { display: flex; align-items: center; gap: 9px; min-width: 170px; }
+    .table-person .avatar { width: 33px; height: 33px; font-size: 9.5px; }
+    .table-person-name { font-size: 11.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+    .table-person-sub { margin-top: 1px; font-size: 9.5px; color: var(--muted); white-space: nowrap; }
+    .table-main { font-size: 11.5px; font-weight: 500; color: var(--ink-2); }
+    .table-sub { margin-top: 2px; font-size: 9.5px; color: var(--muted); }
+    .table-actions { display: flex; align-items: center; gap: 5px; justify-content: flex-end; }
+    .table-actions .icon-btn { width: 30px; height: 30px; border-radius: 8px; background: transparent; border-color: transparent; color: var(--muted); }
+    .table-actions .icon-btn:hover { background: var(--surface-3); color: var(--ink); border-color: transparent; }
+    .table-actions .icon-btn.danger:hover { background: var(--danger-soft); color: var(--danger); }
+    .empty-row { padding: 45px 20px; text-align: center; color: var(--muted); }
+    .empty-row svg { width: 32px; height: 32px; opacity: .5; margin-bottom: 8px; }
+    .empty-row strong { display: block; color: var(--ink-2); font-size: 12px; }
+    .empty-row span { font-size: 10.5px; }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 18px;
+      border-top: 1px solid var(--line);
+      background: #fcfdfd;
+    }
+    .pagination-info { font-size: 10.5px; color: var(--muted); }
+    .pagination-info b { color: var(--ink-2); font-weight: 600; }
+    .pagination-buttons { display: flex; align-items: center; gap: 4px; }
+    .page-btn {
+      min-width: 28px; height: 28px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      display: inline-grid;
+      place-items: center;
+      padding: 0 7px;
+    }
+    .page-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+    .page-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .page-btn svg { width: 13px; height: 13px; }
+
+    .avatar {
+      display: inline-grid;
+      place-items: center;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--av-bg, #dcefeb);
+      color: var(--av-fg, #0f6a63);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .2px;
+      flex: 0 0 auto;
+      user-select: none;
+    }
+    .avatar.square { border-radius: 11px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: .1px;
+      white-space: nowrap;
+      background: var(--surface-3);
+      color: var(--muted);
+    }
+    .pill::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .pill.green { background: #e7f5f0; color: #0c7665; }
+    .pill.amber { background: #fcf2df; color: #a76a0d; }
+    .pill.blue { background: #eaf2fa; color: #386b9e; }
+    .pill.red { background: #fbeaea; color: #b94444; }
+    .pill.gray { background: #eef3f4; color: #6f8288; }
+    .pill.purple { background: #f2ecf9; color: #71519a; }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    .toolbar .search-box { position: relative; flex: 1 1 230px; max-width: 310px; }
+    .toolbar .search-box svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--muted-2); }
+    .toolbar .search-box input {
+      width: 100%; height: 36px; border: 1px solid var(--line); border-radius: 9px;
+      background: var(--surface-2); padding: 0 11px 0 34px; font-size: 11.5px; outline: none;
+    }
+    .toolbar .search-box input:focus { background: #fff; border-color: #9ccdc8; box-shadow: 0 0 0 3px rgba(15,118,110,.07); }
+    .toolbar select, .toolbar input[type="date"] {
+      height: 36px; border: 1px solid var(--line); border-radius: 9px;
+      background: #fff; padding: 0 10px; font-size: 11.5px; color: var(--ink-2); outline: none;
+    }
+    .toolbar .spacer { flex: 1; }
+    .filter-tabs { display: flex; gap: 5px; padding: 13px 18px 0; flex-wrap: wrap; }
+    .filter-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .filter-tab:hover { background: var(--surface-2); color: var(--ink-2); }
+    .filter-tab.active { background: var(--brand-soft); color: var(--brand-dark); }
+    .filter-tab .count {
+      min-width: 18px; height: 17px; padding: 0 5px; border-radius: 5px;
+      background: rgba(15,118,110,.10); color: inherit; font-size: 9px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .filter-tab:not(.active) .count { background: var(--surface-3); color: var(--muted); }
+
+    .doctor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .doctor-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .doctor-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(17,44,51,.08); }
+    .doctor-card::before {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 52px;
+      background: linear-gradient(120deg, var(--doc-soft, #e7f5f1), transparent);
+      opacity: .8;
+    }
+    .doctor-card-top { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .doctor-card .avatar { width: 54px; height: 54px; font-size: 15px; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(17,44,51,.10); }
+    .doctor-status { display: inline-flex; align-items: center; gap: 5px; font-size: 9.5px; font-weight: 600; color: var(--brand); padding: 4px 8px; background: #fff; border: 1px solid var(--line); border-radius: 999px; }
+    .doctor-status .status-dot { background: #38b28b; }
+    .doctor-status.off { color: var(--muted); }
+    .doctor-status.off .status-dot { background: #b7c4c7; }
+    .doctor-name { margin: 10px 0 2px; font-size: 14px; font-weight: 700; letter-spacing: -.2px; }
+    .doctor-spec { font-size: 10.5px; color: var(--brand); font-weight: 600; }
+    .doctor-meta { display: flex; gap: 12px; margin: 12px 0 14px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .doctor-meta-item { flex: 1; min-width: 0; }
+    .doctor-meta-label { font-size: 8.5px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted-2); font-weight: 700; }
+    .doctor-meta-value { margin-top: 3px; font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .doctor-meta-value svg { width: 11px; height: 11px; vertical-align: -1px; color: #e0a22e; }
+    .doctor-contact { display: flex; align-items: center; gap: 7px; font-size: 10.5px; color: var(--muted); margin-bottom: 12px; }
+    .doctor-contact svg { width: 13px; height: 13px; color: var(--muted-2); }
+    .doctor-card-actions { display: flex; align-items: center; gap: 6px; }
+    .doctor-card-actions .btn { flex: 1; }
+    .doctor-card-actions .icon-btn { background: var(--surface-2); }
+
+    .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .service-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 17px; box-shadow: var(--shadow-sm); position: relative;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .service-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(17,44,51,.08); }
+    .service-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .service-icon { width: 38px; height: 38px; border-radius: 11px; background: var(--svc-soft, var(--brand-soft)); color: var(--svc-color, var(--brand)); display: grid; place-items: center; }
+    .service-icon svg { width: 18px; height: 18px; }
+    .service-cat { font-size: 9px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--muted-2); }
+    .service-name { margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: -.15px; }
+    .service-desc { margin: 0; font-size: 10.5px; color: var(--muted); line-height: 1.5; min-height: 31px; }
+    .service-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .service-price { font-size: 15px; font-weight: 700; letter-spacing: -.4px; }
+    .service-price small { font-size: 9.5px; font-weight: 500; color: var(--muted); margin-left: 2px; }
+    .service-duration { font-size: 9.5px; color: var(--muted); display: flex; align-items: center; gap: 4px; margin-top: 3px; }
+    .service-duration svg { width: 11px; height: 11px; }
+    .service-actions { display: flex; gap: 4px; }
+    .service-actions .icon-btn { width: 28px; height: 28px; border-radius: 7px; background: transparent; border-color: transparent; color: var(--muted); }
+    .service-actions .icon-btn:hover { background: var(--surface-3); color: var(--ink); }
+
+    .report-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; margin-bottom: 16px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .kpi-card { padding: 16px 17px; }
+    .kpi-label { font-size: 9.5px; letter-spacing: .7px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .kpi-value { margin-top: 8px; font-size: 21px; font-weight: 700; letter-spacing: -.6px; }
+    .kpi-value small { font-size: 10px; color: var(--muted); font-weight: 500; letter-spacing: 0; }
+    .kpi-foot { margin-top: 7px; font-size: 10px; color: var(--muted); }
+    .bar-list { display: flex; flex-direction: column; gap: 13px; padding-top: 5px; }
+    .bar-row { display: grid; grid-template-columns: 130px minmax(0, 1fr) 48px; gap: 10px; align-items: center; }
+    .bar-name { font-size: 10.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-track { height: 7px; border-radius: 6px; background: #eef3f4; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, #2aa79b, #0f766e); }
+    .bar-value { font-size: 10px; color: var(--muted); text-align: right; font-weight: 600; }
+    .donut-wrap { display: flex; align-items: center; gap: 18px; }
+    .donut-legend { display: flex; flex-direction: column; gap: 9px; flex: 1; min-width: 0; }
+    .donut-legend-item { display: flex; align-items: center; gap: 7px; font-size: 10.5px; color: var(--muted); }
+    .donut-legend-item b { margin-left: auto; color: var(--ink-2); font-weight: 600; }
+    .donut-legend-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
+    .insight-box {
+      margin-top: 14px; padding: 12px 13px; border-radius: 10px;
+      background: var(--brand-soft); color: var(--brand-dark);
+      font-size: 10.5px; line-height: 1.5; display: flex; gap: 8px;
+    }
+    .insight-box svg { width: 15px; height: 15px; flex: 0 0 auto; margin-top: 1px; }
+
+    .settings-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; align-items: start; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 10.5px; font-weight: 600; color: var(--ink-2); }
+    .field label .req { color: var(--danger); }
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+      transition: .15s ease;
+    }
+    .input, .select { height: 39px; padding: 0 11px; font-size: 11.5px; }
+    .textarea { min-height: 78px; padding: 9px 11px; font-size: 11.5px; resize: vertical; }
+    .input:focus, .select:focus, .textarea:focus { border-color: #94cbc5; box-shadow: 0 0 0 3px rgba(15,118,110,.07); }
+    .input::placeholder, .textarea::placeholder { color: #9aabad; }
+    .field-hint { font-size: 9.5px; color: var(--muted-2); }
+    .settings-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; padding-top: 15px; border-top: 1px solid var(--line); }
+    .data-action {
+      display: flex; align-items: center; gap: 11px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface-2);
+      margin-bottom: 8px;
+    }
+    .data-action:last-child { margin-bottom: 0; }
+    .data-icon { width: 34px; height: 34px; border-radius: 9px; background: #fff; border: 1px solid var(--line); color: var(--brand); display: grid; place-items: center; flex: 0 0 auto; }
+    .data-icon svg { width: 16px; height: 16px; }
+    .data-action-main { flex: 1; min-width: 0; }
+    .data-action-title { font-size: 11px; font-weight: 600; }
+    .data-action-sub { font-size: 9.5px; color: var(--muted); margin-top: 1px; }
+    .about-card { background: linear-gradient(150deg, #0d3a42, #0a2b32); color: #fff; border: 0; }
+    .about-card .card-head { padding-bottom: 0; }
+    .about-card .card-title { color: #fff; }
+    .about-card .card-sub { color: #8fb6ba; }
+    .about-brand { display: flex; align-items: center; gap: 11px; margin-bottom: 14px; }
+    .about-brand .brand-mark { width: 38px; height: 38px; border-radius: 11px; }
+    .about-brand .brand-mark::before { width: 17px; height: 5px; }
+    .about-brand .brand-mark::after { width: 5px; height: 17px; }
+    .about-brand-name { font-size: 15px; font-weight: 700; }
+    .about-brand-sub { font-size: 9px; color: #8fb6ba; letter-spacing: 1.1px; text-transform: uppercase; margin-top: 2px; }
+    .about-list { display: flex; flex-direction: column; gap: 8px; font-size: 10.5px; color: #a8c3c6; }
+    .about-list div { display: flex; justify-content: space-between; gap: 14px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .about-list div:last-child { border-bottom: 0; }
+    .about-list b { color: #e5f0f1; font-weight: 600; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(7, 27, 32, .58);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      animation: fadeIn .16s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      width: min(580px, 100%);
+      max-height: min(90vh, 850px);
+      overflow: auto;
+      box-shadow: var(--shadow-lg);
+      animation: modalIn .2s cubic-bezier(.2,.8,.2,1);
+      scrollbar-width: thin;
+    }
+    .modal.lg { width: min(820px, 100%); }
+    .modal.sm { width: min(420px, 100%); }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+    .modal-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+      padding: 20px 22px 14px;
+      border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; background: #fff; z-index: 2;
+      border-radius: 18px 18px 0 0;
+    }
+    .modal-head h3 { margin: 0; font-size: 17px; letter-spacing: -.35px; }
+    .modal-head p { margin: 3px 0 0; font-size: 10.5px; color: var(--muted); }
+    .modal-close { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); display: grid; place-items: center; flex: 0 0 auto; }
+    .modal-close:hover { background: #fff; color: var(--ink); }
+    .modal-close svg { width: 15px; height: 15px; }
+    .modal-body { padding: 18px 22px 22px; }
+    .modal-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 14px 22px 20px; border-top: 1px solid var(--line); position: sticky; bottom: 0; background: #fff; }
+    .modal-foot .left { margin-right: auto; }
+    .danger-note { padding: 13px; background: var(--danger-soft); border: 1px solid #f3d1d1; border-radius: 10px; color: #8e3d3d; font-size: 11px; line-height: 1.5; }
+
+    .patient-hero { display: flex; align-items: center; gap: 14px; padding: 2px 0 16px; border-bottom: 1px solid var(--line); margin-bottom: 15px; }
+    .patient-hero .avatar { width: 54px; height: 54px; font-size: 15px; }
+    .patient-hero-name { font-size: 18px; font-weight: 700; letter-spacing: -.4px; }
+    .patient-hero-sub { margin-top: 2px; font-size: 10.5px; color: var(--muted); }
+    .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; }
+    .info-item { padding: 8px 0; border-bottom: 1px dashed var(--line); }
+    .info-label { font-size: 8.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--muted-2); }
+    .info-value { margin-top: 3px; font-size: 11.5px; color: var(--ink-2); }
+    .section-mini-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 8px; font-size: 11px; font-weight: 700; }
+    .mini-list { display: flex; flex-direction: column; gap: 6px; }
+    .mini-item { display: flex; align-items: center; gap: 9px; padding: 8px 9px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); }
+    .mini-item-main { flex: 1; min-width: 0; }
+    .mini-item-title { font-size: 10.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-item-sub { font-size: 9.5px; color: var(--muted); margin-top: 1px; }
+    .mini-item-time { font-size: 9.5px; color: var(--muted); white-space: nowrap; }
+
+    .toast-root { position: fixed; right: 22px; bottom: 22px; z-index: 300; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+    .toast {
+      display: flex; align-items: center; gap: 10px;
+      min-width: 260px; max-width: 380px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: #0e343b;
+      color: #fff;
+      box-shadow: var(--shadow-md);
+      font-size: 11.5px;
+      animation: toastIn .22s ease;
+      pointer-events: auto;
+    }
+    .toast svg { width: 17px; height: 17px; flex: 0 0 auto; color: #69d6c9; }
+    .toast.error svg { color: #ff9b9b; }
+    .toast.warn svg { color: #f4c46d; }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .mobile-overlay { display: none; }
+    .fade-in { animation: viewIn .22s ease; }
+    @keyframes viewIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    .text-muted { color: var(--muted); }
+    .text-right { text-align: right; }
+    .mt-16 { margin-top: 16px; }
+    .mt-10 { margin-top: 10px; }
+    .nowrap { white-space: nowrap; }
+
+    @media (max-width: 1240px) {
+      .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .doctor-grid, .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dashboard-grid { grid-template-columns: minmax(0, 1.35fr) minmax(300px, .9fr); }
+    }
+    @media (max-width: 1050px) {
+      :root { --sidebar-w: 232px; }
+      .content { padding: 24px 22px 40px; }
+      .topbar { padding: 0 22px; }
+      .topbar-date { display: none; }
+      .dashboard-grid, .dashboard-grid.equal, .report-grid, .settings-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      :root { --sidebar-w: 258px; }
+      .sidebar { transform: translateX(-100%); transition: transform .24s ease; box-shadow: var(--shadow-lg); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .menu-toggle { display: inline-grid; }
+      .mobile-overlay { display: block; position: fixed; inset: 0; background: rgba(7,27,32,.45); z-index: 55; opacity: 0; pointer-events: none; transition: opacity .2s; }
+      .mobile-overlay.open { opacity: 1; pointer-events: auto; }
+      .topbar { gap: 10px; padding: 0 16px; }
+      .topbar-search { flex: 1; width: auto; }
+      .search-kbd { display: none; }
+      .profile-name, .profile-role { display: none; }
+      .profile-chip { padding: 4px; }
+      .profile-chip svg { display: none; }
+      .content { padding: 20px 16px 36px; }
+      .page-head { flex-direction: column; gap: 12px; }
+      .page-actions { padding-top: 0; }
+      .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .stat-value { font-size: 22px; }
+      .doctor-grid, .service-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .full { grid-column: auto; }
+      .bar-row { grid-template-columns: 100px minmax(0, 1fr) 40px; }
+      .notif-panel { width: min(330px, calc(100vw - 28px)); right: -60px; }
+    }
+    @media (max-width: 560px) {
+      .stat-grid { grid-template-columns: 1fr; }
+      .stat-card { padding: 15px; }
+      .topbar-search { display: none; }
+      .topbar-right { margin-left: auto; }
+      .page-actions { width: 100%; }
+      .page-actions .btn { flex: 1; }
+      .filter-tabs { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 12px; }
+      .filter-tab { flex: 0 0 auto; }
+      .toolbar { padding: 12px 14px; }
+      .toolbar .search-box { max-width: none; flex-basis: 100%; }
+      .pagination { flex-direction: column; align-items: flex-start; }
+      .info-grid { grid-template-columns: 1fr; }
+      .doctor-mini-grid { grid-template-columns: 1fr; }
+      .donut-wrap { flex-direction: column; align-items: stretch; }
+      .donut-wrap > svg { align-self: center; }
+      .modal-backdrop { padding: 10px; }
+      .modal { max-height: 94vh; }
+      .modal-head, .modal-body, .modal-foot { padding-left: 16px; padding-right: 16px; }
+      .patient-hero { align-items: flex-start; }
+    }
+    @media print {
+      .sidebar, .topbar, .page-actions, .filter-tabs, .toolbar, .pagination, .table-actions { display: none !important; }
+      .main { margin-left: 0; }
+      .content { padding: 0; }
+      body { background: #fff; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Asosiy navigatsiya">
+      <a class="brand" href="#dashboard" onclick="nav('dashboard'); return false;">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>
+          <span class="brand-name">Sarvoniz Clinic</span>
+          <span class="brand-sub">Klinika boshqaruvi</span>
+        </span>
+      </a>
+      <nav id="sidebarNav"></nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-card">
+        <div class="sidebar-card-top"><span class="pulse-dot"></span> Tizim onlayn</div>
+        <p>Ma’lumotlar brauzer xotirasida saqlanmoqda. Demo rejim faol.</p>
+      </div>
+      <div class="sidebar-user">
+        <span class="avatar square" style="--av-bg:#1d5f61;--av-fg:#d7f4ef;">SN</span>
+        <div>
+          <div class="sidebar-user-name">Sarvinoz N.</div>
+          <div class="sidebar-user-role">Administrator</div>
+        </div>
+        <span class="sidebar-version">v1.0</span>
+      </div>
+    </aside>
+    <div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar(false)"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-toggle" onclick="toggleSidebar()" aria-label="Menyuni ochish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="topbar-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input class="search-input" id="globalSearch" type="search" placeholder="Bemor, shifokor yoki xizmatni qidirish..." autocomplete="off" aria-label="Global qidiruv" oninput="globalSearch(this.value)">
+          <span class="search-kbd">Ctrl K</span>
+          <div class="search-results" id="searchResults"></div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-date">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+            <span id="topbarDate">—</span>
+          </div>
+          <div class="notif-wrap">
+            <button type="button" class="icon-btn" onclick="toggleNotifications(event)" aria-label="Bildirishnomalar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+              <span class="notif-dot"></span>
+            </button>
+            <div class="notif-panel" id="notifPanel"></div>
+          </div>
+          <div class="profile-chip" title="Administrator">
+            <span class="avatar square" style="--av-bg:#dff1ed;--av-fg:#0d6c65;">SN</span>
+            <div>
+              <div class="profile-name">Sarvinoz N.</div>
+              <div class="profile-role">Administrator</div>
+            </div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+        </div>
+      </header>
+      <main class="content" id="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div class="toast-root" id="toastRoot"></div>
+
+  <script>
+    'use strict';
+
+    /* ---------- Ikonkalar ---------- */
+    const ICONS = {
+      grid: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+      calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2M14 17h2"/>',
+      users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+      stethoscope: '<path d="M4.8 3v5.2a4.8 4.8 0 0 0 9.6 0V3"/><path d="M3 3h3.6M12.6 3H16"/><path d="M9.6 13v2.2a5.8 5.8 0 0 0 11.6 0v-1.4"/><circle cx="21.2" cy="11.4" r="2.4"/>',
+      clipboard: '<rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4V2.8h6V4"/><path d="M9 10h6M9 14h6M9 18h4"/>',
+      briefcase: '<rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/>',
+      chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+      settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.12.42.46.75.88.91H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.09Z"/>',
+      plus: '<path d="M12 5v14M5 12h14"/>',
+      download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+      upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+      search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+      bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
+      chevronDown: '<path d="m6 9 6 6 6-6"/>',
+      chevronRight: '<path d="m9 18 6-6-6-6"/>',
+      chevronLeft: '<path d="m15 18-6-6 6-6"/>',
+      arrowUp: '<path d="M12 19V5M5 12l7-7 7 7"/>',
+      arrowDown: '<path d="M12 5v14M19 12l-7 7-7-7"/>',
+      arrowRight: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+      edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+      trash: '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/>',
+      eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+      phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      star: '<path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9Z"/>',
+      x: '<path d="M18 6 6 18M6 6l12 12"/>',
+      check: '<path d="m20 6-11 11-5-5"/>',
+      alert: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>',
+      info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+      refresh: '<path d="M20 11a8 8 0 0 0-14.8-4L3 10M3 5v5h5M4 13a8 8 0 0 0 14.8 4L21 14M21 19v-5h-5"/>',
+      database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+      file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
+      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',
+      activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+      wallet: '<path d="M20 7V5a2 2 0 0 0-2-2H5a3 3 0 0 0 0 6h15v12H5a3 3 0 0 1-3-3V6"/><path d="M16 14h2"/>',
+      userPlus: '<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M17 11h6"/>',
+      heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>',
+      flask: '<path d="M9 3h6M10 3v6L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/>',
+      scan: '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/>',
+      tooth: '<path d="M12 5.5C10 3.7 7.5 3 5.8 4.4 3.7 6.1 4.1 9 5 12c.7 2.4.7 4.2 1.2 6.3.4 1.7 2.5 2 3 .3.4-1.4.5-3.1 1-4.6.2-.6 1.4-.6 1.6 0 .5 1.5.6 3.2 1 4.6.5 1.7 2.6 1.4 3-.3.5-2.1.5-3.9 1.2-6.3.9-3 1.3-5.9-.8-7.6-1.7-1.4-4.2-.7-6.2 1.1Z"/>',
+      brain: '<path d="M9.5 4a3 3 0 0 0-5 2.2A3 3 0 0 0 3 9.5a3 3 0 0 0 1.2 2.4A3 3 0 0 0 6 17.8 3 3 0 0 0 9.5 21c1 0 1.9-.5 2.5-1.2V5.2A3 3 0 0 0 9.5 4ZM14.5 4a3 3 0 0 1 5 2.2A3 3 0 0 1 21 9.5a3 3 0 0 1-1.2 2.4A3 3 0 0 1 18 17.8 3 3 0 0 1 14.5 21c-1 0-1.9-.5-2.5-1.2V5.2A3 3 0 0 1 14.5 4Z"/><path d="M9.5 9h-2M9.5 14H7M14.5 9h2M14.5 14H17"/>',
+      bone: '<path d="M7 7a2.5 2.5 0 1 1 3.5 2.3l3.2 3.2A2.5 2.5 0 1 1 16 17a2.5 2.5 0 1 1-3.5-2.3l-3.2-3.2A2.5 2.5 0 1 1 7 7Z"/>',
+      baby: '<circle cx="12" cy="8" r="5"/><path d="M9 8h.01M15 8h.01M10 11c.6.6 1.2.9 2 .9s1.4-.3 2-.9M5 21v-3a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v3"/>',
+      filter: '<path d="M4 5h16l-6 7v6l-4 2v-8Z"/>',
+      more: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+      print: '<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+      lock: '<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+      mail: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/>',
+      map: '<path d="M12 22s7-5.5 7-12a7 7 0 1 0-14 0c0 6.5 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/>',
+      spark: '<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/>'
+    };
+    function icon(name, size) {
+      const s = size || 18;
+      return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+    }
+
+    /* ---------- Yordamchi funksiyalar ---------- */
+    const MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+    const WEEKDAYS = ['yakshanba', 'dushanba', 'seshanba', 'chorshanba', 'payshanba', 'juma', 'shanba'];
+    const pad = n => String(n).padStart(2, '0');
+
+    function toISO(d) {
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+    function parseISO(iso) {
+      const p = String(iso || '').split('-').map(Number);
+      return new Date(p[0], (p[1] || 1) - 1, p[2] || 1);
+    }
+    function addDays(iso, days) {
+      const d = parseISO(iso);
+      d.setDate(d.getDate() + days);
+      return toISO(d);
+    }
+    const TODAY = toISO(new Date());
+    const CURRENT_MONTH = TODAY.slice(0, 7);
+
+    function formatDate(iso, style) {
+      if (!iso) return '—';
+      const d = parseISO(iso);
+      if (style === 'long') return `${d.getDate()} ${MONTHS[d.getMonth()]}, ${d.getFullYear()}`;
+      if (style === 'day') return `${d.getDate()} ${MONTHS[d.getMonth()]}`;
+      if (style === 'month') return `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+      if (style === 'weekday') return WEEKDAYS[d.getDay()];
+      return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
+    }
+    function monthKey(iso) { return String(iso).slice(0, 7); }
+    function monthLabel(key) {
+      const p = key.split('-');
+      return `${MONTHS[Number(p[1]) - 1].slice(0, 3)} ${p[0]}`;
+    }
+    function prevMonthKey(key, n) {
+      const p = key.split('-');
+      const d = new Date(Number(p[0]), Number(p[1]) - 1 - n, 1);
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+    }
+    function formatMoney(n) {
+      return new Intl.NumberFormat('ru-RU').format(Math.round(n || 0)) + ' so‘m';
+    }
+    function compactMoney(n) {
+      if (n >= 1000000000) return (n / 1000000000).toFixed(1).replace('.', ',') + ' mlrd';
+      if (n >= 1000000) return (n / 1000000).toFixed(1).replace('.', ',') + ' mln';
+      if (n >= 1000) return Math.round(n / 1000) + ' ming';
+      return String(n);
+    }
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+    function initials(first, last) {
+      return `${String(first || '').trim().charAt(0)}${String(last || '').trim().charAt(0)}`.toUpperCase();
+    }
+    function hashText(text) {
+      let h = 0;
+      for (let i = 0; i < text.length; i++) h = ((h << 5) - h) + text.charCodeAt(i);
+      return Math.abs(h);
+    }
+    const AV_PALETTE = [
+      ['#dff1ed', '#0d6c65'], ['#e9eff9', '#3d6499'], ['#f8ecda', '#9b6418'],
+      ['#f3e9f8', '#73549a'], ['#e5f2e7', '#32724b'], ['#fbe9e9', '#a14444'],
+      ['#e7f0f5', '#2f647c'], ['#f1ecdf', '#7d6a32']
+    ];
+    function avatar(first, last, cls) {
+      const name = `${first} ${last}`;
+      const c = AV_PALETTE[hashText(name) % AV_PALETTE.length];
+      return `<span class="avatar ${cls || ''}" style="--av-bg:${c[0]};--av-fg:${c[1]}">${esc(initials(first, last))}</span>`;
+    }
+    function ageOf(birthDate) {
+      const b = parseISO(birthDate);
+      const now = new Date();
+      let age = now.getFullYear() - b.getFullYear();
+      const m = now.getMonth() - b.getMonth();
+      if (m < 0 || (m === 0 && now.getDate() < b.getDate())) age--;
+      return age;
+    }
+    function plural(n, one, many) { return n === 1 ? one : many; }
+
+    const APPT_STATUS = {
+      planned: { label: 'Rejalashtirilgan', cls: 'amber' },
+      ongoing: { label: 'Davom etmoqda', cls: 'blue' },
+      completed: { label: 'Yakunlangan', cls: 'green' },
+      cancelled: { label: 'Bekor qilingan', cls: 'red' }
+    };
+    const DIAG_STATUS = {
+      confirmed: { label: 'Tasdiqlangan', cls: 'green' },
+      monitoring: { label: 'Kuzatuvda', cls: 'amber' }
+    };
+    function statusPill(status, type) {
+      const meta = (type === 'diag' ? DIAG_STATUS : APPT_STATUS)[status] || { label: status, cls: 'gray' };
+      return `<span class="pill ${meta.cls}">${meta.label}</span>`;
+    }
+
+    /* ---------- Ma’lumotlar bazasi ---------- */
+    const STORAGE_KEY = 'sarvoniz_clinic_db_v1';
+    const DB_VERSION = 1;
+
+    function seedDB() {
+      const services = [
+        { id: 'S-01', name: 'Kardiolog konsultatsiyasi', category: 'Konsultatsiya', price: 180000, duration: 40, icon: 'heart', color: '#b44a4a', soft: '#fbeaea', description: 'Yurak-qon tomir tizimi bo‘yicha mutaxassis ko‘rigi va tavsiyalar.', active: true },
+        { id: 'S-02', name: 'Umumiy terapevt qabuli', category: 'Konsultatsiya', price: 120000, duration: 30, icon: 'stethoscope', color: '#0f766e', soft: '#e4f3f0', description: 'Birlamchi ko‘rik, tashxis qo‘yish va davolash rejasini tuzish.', active: true },
+        { id: 'S-03', name: 'EKG tekshiruvi', category: 'Diagnostika', price: 95000, duration: 20, icon: 'activity', color: '#3b6fa8', soft: '#e9f1f9', description: 'Yurak ritmi va o‘tkazuvchanligini elektrokardiografik baholash.', active: true },
+        { id: 'S-04', name: 'UZI tekshiruvi', category: 'Diagnostika', price: 250000, duration: 45, icon: 'scan', color: '#7c5aa6', soft: '#f1ebf8', description: 'Ichki organlarni ultratovush yordamida vizual tekshirish.', active: true },
+        { id: 'S-05', name: 'Umumiy qon tahlili', category: 'Laboratoriya', price: 70000, duration: 15, icon: 'flask', color: '#3c7f5b', soft: '#e5f2e7', description: 'Qonning umumiy ko‘rsatkichlari va hujayra tarkibini aniqlash.', active: true },
+        { id: 'S-06', name: 'Bioximik qon tahlili', category: 'Laboratoriya', price: 130000, duration: 20, icon: 'flask', color: '#3c7f5b', soft: '#e5f2e7', description: 'Qand, xolesterin, jigar va buyrak ko‘rsatkichlarini baholash.', active: true },
+        { id: 'S-07', name: 'Endokrinolog konsultatsiyasi', category: 'Konsultatsiya', price: 160000, duration: 30, icon: 'brain', color: '#7c5aa6', soft: '#f1ebf8', description: 'Endokrin tizim kasalliklari bo‘yicha mutaxassis maslahati.', active: true },
+        { id: 'S-08', name: 'Fizioterapiya seansi', category: 'Terapiya', price: 90000, duration: 40, icon: 'bone', color: '#9b6418', soft: '#f8ecda', description: 'Tayanch-harakat tizimi uchun apparatli davolash muolajasi.', active: true },
+        { id: 'S-09', name: 'Stomatologik qabul', category: 'Stomatologiya', price: 200000, duration: 30, icon: 'tooth', color: '#3b6fa8', soft: '#e9f1f9', description: 'Tish va og‘iz bo‘shlig‘i holatini ko‘rikdan o‘tkazish.', active: true },
+        { id: 'S-10', name: 'Dermatologik konsultatsiya', category: 'Konsultatsiya', price: 140000, duration: 30, icon: 'shield', color: '#9b6418', soft: '#f8ecda', description: 'Teri kasalliklari bo‘yicha diagnostika va tavsiyalar.', active: true },
+        { id: 'S-11', name: 'Rentgen tekshiruvi', category: 'Diagnostika', price: 150000, duration: 25, icon: 'scan', color: '#3b6fa8', soft: '#e9f1f9', description: 'Suyak va bo‘g‘imlarni rentgen nurlari yordamida tekshirish.', active: true },
+        { id: 'S-12', name: 'Ginekologik konsultatsiya', category: 'Konsultatsiya', price: 170000, duration: 35, icon: 'heart', color: '#b44a4a', soft: '#fbeaea', description: 'Ayollar salomatligi bo‘yicha mutaxassis ko‘rigi.', active: true }
+      ];
+
+      const doctors = [
+        { id: 'D-01', firstName: 'Dilnoza', lastName: 'Karimova', specialty: 'Kardiolog', experience: 14, rating: 4.9, phone: '+998 90 123 45 67', email: 'd.karimova@sarvoniz.uz', room: '201', schedule: 'Dush–Juma, 09:00–17:00', status: 'active' },
+        { id: 'D-02', firstName: 'Bekzod', lastName: 'Rasulov', specialty: 'Nevrolog', experience: 9, rating: 4.8, phone: '+998 90 234 56 78', email: 'b.rasulov@sarvoniz.uz', room: '305', schedule: 'Dush–Shanba, 08:30–16:30', status: 'active' },
+        { id: 'D-03', firstName: 'Kamola', lastName: 'Yusupova', specialty: 'Pediatr', experience: 12, rating: 4.9, phone: '+998 90 345 67 89', email: 'k.yusupova@sarvoniz.uz', room: '102', schedule: 'Dush–Juma, 08:00–16:00', status: 'active' },
+        { id: 'D-04', firstName: 'Sardor', lastName: 'Matkarimov', specialty: 'Travmatolog', experience: 7, rating: 4.6, phone: '+998 90 456 78 90', email: 's.matkarimov@sarvoniz.uz', room: '210', schedule: 'Sesh–Shanba, 09:00–18:00', status: 'active' },
+        { id: 'D-05', firstName: 'Nilufar', lastName: 'Qodirova', specialty: 'Endokrinolog', experience: 11, rating: 4.8, phone: '+998 90 567 89 01', email: 'n.qodirova@sarvoniz.uz', room: '308', schedule: 'Dush–Juma, 09:00–17:00', status: 'active' },
+        { id: 'D-06', firstName: 'Javohir', lastName: 'Sobirov', specialty: 'Stomatolog', experience: 6, rating: 4.7, phone: '+998 90 678 90 12', email: 'j.sobirov@sarvoniz.uz', room: '115', schedule: 'Dush–Shanba, 08:00–17:00', status: 'active' },
+        { id: 'D-07', firstName: 'Madina', lastName: 'Xudoyberdiyeva', specialty: 'Dermatolog', experience: 8, rating: 4.7, phone: '+998 90 789 01 23', email: 'm.xudoyberdiyeva@sarvoniz.uz', room: '220', schedule: 'Dush–Juma, 09:00–16:00', status: 'active' },
+        { id: 'D-08', firstName: 'Rustam', lastName: 'Abdullayev', specialty: 'Terapevt', experience: 18, rating: 4.9, phone: '+998 90 890 12 34', email: 'r.abdullayev@sarvoniz.uz', room: '104', schedule: 'Dush–Shanba, 08:00–18:00', status: 'active' },
+        { id: 'D-09', firstName: 'Shahnoza', lastName: 'Ergasheva', specialty: 'Ginekolog', experience: 13, rating: 4.9, phone: '+998 90 901 23 45', email: 'sh.ergasheva@sarvoniz.uz', room: '312', schedule: 'Dush–Juma, 09:00–17:00', status: 'leave' },
+        { id: 'D-10', firstName: 'Aziz', lastName: 'Tursunov', specialty: 'UZI diagnostikasi', experience: 10, rating: 4.8, phone: '+998 91 012 34 56', email: 'a.tursunov@sarvoniz.uz', room: '118', schedule: 'Dush–Shanba, 08:30–17:30', status: 'active' }
+      ];
+
+      const maleFirst = ['Bekzod', 'Eldor', 'G‘ayrat', 'Islom', 'Kamron', 'Mirjalol', 'Otabek', 'Qobil', 'Sanjar', 'Timur', 'Vohid', 'Shohruh', 'Sardor', 'Javohir', 'Rustam', 'Bobur', 'Anvar', 'Ulug‘bek'];
+      const femaleFirst = ['Aziza', 'Dilnoza', 'Feruza', 'Hilola', 'Jasmina', 'Laylo', 'Nargiza', 'Perizod', 'Rayhona', 'Sevara', 'Umida', 'Zilola', 'Madina', 'Nilufar', 'Malika', 'Shahnoza', 'Gulnora', 'Mohira'];
+      const maleLast = ['Karimov', 'Rasulov', 'Matkarimov', 'Sobirov', 'Abdullayev', 'Tursunov', 'Ismoilov', 'Nazarov', 'Bekmurodov', 'Eshonqulov', 'Omonov', 'Aliyev', 'Norboyev', 'Qodirov', 'Yusupov', 'Xudoyberdiyev', 'Sattorov', 'Jo‘rayev'];
+      const femaleLast = ['Karimova', 'Rasulova', 'Matkarimova', 'Sobirova', 'Abdullayeva', 'Tursunova', 'Ismoilova', 'Nazarova', 'Bekmurodova', 'Eshonqulova', 'Omonova', 'Aliyeva', 'Norboyeva', 'Qodirova', 'Yusupova', 'Xudoyberdiyeva', 'Sattorova', 'Jo‘rayeva'];
+      const addresses = [
+        'Urganch sh., Al-Xorazmiy ko‘chasi 14',
+        'Urganch sh., Amir Temur ko‘chasi 42',
+        'Urganch sh., Beruniy ko‘chasi 8',
+        'Urganch sh., Mustaqillik ko‘chasi 27',
+        'Xiva sh., Ichan Qal’a ko‘chasi 5',
+        'Urganch tumani, Navbahor MFY',
+        'Urganch sh., Gurlan ko‘chasi 61',
+        'Xonqa tumani, Yangi hayot MFY'
+      ];
+      const patients = [];
+      for (let i = 0; i < 64; i++) {
+        const female = i % 2 === 0;
+        const first = female ? femaleFirst[i % femaleFirst.length] : maleFirst[i % maleFirst.length];
+        const last = female ? femaleLast[(i * 5 + Math.floor(i / 18) * 3 + 2) % femaleLast.length] : maleLast[(i * 5 + Math.floor(i / 18) * 3 + 2) % maleLast.length];
+        patients.push({
+          id: `P-${String(i + 1).padStart(3, '0')}`,
+          firstName: first,
+          lastName: last,
+          phone: `+998 ${i % 3 === 0 ? '91' : '90'} ${String(100 + i).slice(-3)} ${pad(10 + (i % 80))} ${pad(20 + (i % 70))}`,
+          birthDate: `${1946 + ((i * 7) % 56)}-${pad((i % 12) + 1)}-${pad((i % 26) + 1)}`,
+          gender: female ? 'female' : 'male',
+          address: addresses[i % addresses.length],
+          createdAt: i < 3 ? TODAY : addDays(TODAY, -(((i * 13) % 500) + 12)),
+          notes: i % 9 === 0 ? 'Allergiya: penitsillin guruhidagi preparatlar.' : ''
+        });
+      }
+
+      const doctorServiceMap = {
+        'D-01': ['S-01', 'S-03'], 'D-02': ['S-02', 'S-03'], 'D-03': ['S-02', 'S-05'],
+        'D-04': ['S-11', 'S-08'], 'D-05': ['S-07', 'S-06'], 'D-06': ['S-09'],
+        'D-07': ['S-10'], 'D-08': ['S-02', 'S-05'], 'D-09': ['S-12'], 'D-10': ['S-04']
+      };
+      const servicePrice = id => (services.find(s => s.id === id) || services[0]).price;
+
+      const todayTimes = ['08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '17:00'];
+      const todayStatuses = ['completed', 'completed', 'completed', 'completed', 'ongoing', 'planned', 'planned', 'planned', 'planned', 'planned', 'planned', 'cancelled', 'planned', 'planned', 'planned'];
+      const appointments = todayTimes.map((time, i) => {
+        const doctor = doctors[i % doctors.length];
+        const ids = doctorServiceMap[doctor.id];
+        return {
+          id: `A-${String(i + 1).padStart(3, '0')}`,
+          patientId: patients[(i * 7 + 3) % patients.length].id,
+          doctorId: doctor.id,
+          serviceId: ids[(i + 1) % ids.length],
+          date: TODAY,
+          time,
+          status: todayStatuses[i],
+          notes: i === 4 ? 'Bosim ko‘rsatkichlari kuzatilmoqda, qo‘shimcha tekshiruv tayinlangan.' : '',
+          createdAt: addDays(TODAY, -2)
+        };
+      });
+
+      let seq = appointments.length;
+      for (let offset = 200; offset >= 1; offset--) {
+        const date = addDays(TODAY, -offset);
+        if (parseISO(date).getDay() === 0) continue;
+        const count = offset % 3 === 0 ? 4 : 3;
+        for (let k = 0; k < count; k++) {
+          const doctor = doctors[(offset * 3 + k * 5) % doctors.length];
+          const patient = patients[(offset * 7 + k * 11 + 5) % patients.length];
+          const ids = doctorServiceMap[doctor.id];
+          const serviceId = ids[(offset + k) % ids.length];
+          const status = (offset + k) % 13 === 0 ? 'cancelled' : 'completed';
+          seq++;
+          appointments.push({
+            id: `A-${String(seq).padStart(3, '0')}`,
+            patientId: patient.id,
+            doctorId: doctor.id,
+            serviceId,
+            date,
+            time: ['09:00', '10:30', '12:00', '14:30', '16:00'][(offset + k) % 5],
+            status,
+            notes: '',
+            createdAt: addDays(date, -3)
+          });
+        }
+      }
+      for (let offset = 1; offset <= 16; offset++) {
+        const date = addDays(TODAY, offset);
+        if (parseISO(date).getDay() === 0) continue;
+        const doctor = doctors[(offset * 2 + 1) % doctors.length];
+        const ids = doctorServiceMap[doctor.id];
+        seq++;
+        appointments.push({
+          id: `A-${String(seq).padStart(3, '0')}`,
+          patientId: patients[(offset * 9 + 4) % patients.length].id,
+          doctorId: doctor.id,
+          serviceId: ids[offset % ids.length],
+          date,
+          time: ['09:30', '11:00', '13:30', '15:00', '16:30'][offset % 5],
+          status: 'planned',
+          notes: '',
+          createdAt: addDays(TODAY, -1)
+        });
+      }
+
+      const diagnosisCatalog = [
+        ['I10', 'Arterial gipertenziya', 'Qon bosimining barqaror yuqori bo‘lishi; kunlik monitoring tavsiya etilgan.'],
+        ['E11.9', '2-tur qandli diabet', 'Glikemiya nazorati va endokrinolog kuzatuvi talab etiladi.'],
+        ['J06.9', 'O‘tkir yuqori nafas yo‘llari infeksiyasi', 'Yengil kechuvchi infeksiya; simptomatik davolash buyurilgan.'],
+        ['M54.5', 'Bel og‘rig‘i', 'Mushak-tendon zo‘riqishi; fizioterapiya kursi tavsiya etilgan.'],
+        ['K29.7', 'Gastrit', 'Oshqozon shilliq qavati yallig‘lanishi; parhez va nazorat.'],
+        ['I25.1', 'Yurak ishemik kasalligi', 'Koronar qon aylanishi yetishmovchiligi; kardiolog kuzatuvida.'],
+        ['G43.9', 'Migren', 'Tez-tez takrorlanuvchi bosh og‘rig‘i; trigger omillar aniqlangan.'],
+        ['L20.9', 'Atopik dermatit', 'Teri qichishi va quruqlik; topikal davolash tavsiya etilgan.'],
+        ['N39.0', 'Siydik yo‘llari infeksiyasi', 'Laboratoriya natijalari asosida antibakterial davolash.'],
+        ['J45.9', 'Bronxial astma', 'Nafas yo‘llari obstruksiyasi; ingalyator nazorati.'],
+        ['E03.9', 'Gipotireoz', 'Qalqonsimon bez gormonlari yetishmovchiligi; nazorat.'],
+        ['M17.1', 'Gonartroz', 'Tizza bo‘g‘imi artrozi; fizioterapiya va vazn nazorati.'],
+        ['K21.0', 'Gastroezofagal reflyuks', 'Qaytarma kislota belgilari; ovqatlanish rejimi tuzatilgan.'],
+        ['H10.9', 'Kon’yunktivit', 'Ko‘z shilliq qavati yallig‘lanishi; mahalliy davolash.'],
+        ['F41.1', 'Xavotir buzilishi', 'Psixosomatik shikoyatlar; nevrolog konsultatsiyasi tavsiya etilgan.'],
+        ['D50.9', 'Temir tanqisligi anemiyasi', 'Gemoglobin pastligi; temir preparatlari buyurilgan.'],
+        ['I48.9', 'Bo‘lmacha fibrillyatsiyasi', 'Yurak ritmi buzilishi; EKG va kardiolog nazorati.'],
+        ['M79.1', 'Miyalgiya', 'Mushak og‘rig‘i; dam olish va fizioterapiya tavsiya etilgan.'],
+        ['N20.0', 'Buyrak toshi', 'UZI tekshiruvida aniqlangan; uroterapiya rejasi tuzilgan.'],
+        ['J18.9', 'Pnevmoniya', 'O‘pka to‘qimasi yallig‘lanishi; rentgen va davolash nazorati.']
+      ];
+      const diagnoses = [];
+      for (let i = 0; i < 44; i++) {
+        const item = diagnosisCatalog[i % diagnosisCatalog.length];
+        diagnoses.push({
+          id: `T-${String(i + 1).padStart(3, '0')}`,
+          patientId: patients[(i * 5 + 2) % patients.length].id,
+          doctorId: doctors[(i * 3 + 1) % doctors.length].id,
+          icd: item[0],
+          title: item[1],
+          description: item[2],
+          date: addDays(TODAY, -((i * 9) % 180 + 3)),
+          status: i % 4 === 0 ? 'monitoring' : 'confirmed'
+        });
+      }
+
+      return {
+        version: DB_VERSION,
+        seededAt: new Date().toISOString(),
+        settings: {
+          clinicName: 'Sarvoniz Clinic',
+          legalName: 'Sarvoniz Medical MChJ',
+          phone: '+998 62 225 45 67',
+          email: 'info@sarvonizclinic.uz',
+          address: 'Urganch sh., Al-Xorazmiy ko‘chasi 24',
+          workingHours: 'Dushanba–Shanba, 08:00–18:00'
+        },
+        doctors,
+        patients,
+        services,
+        appointments,
+        diagnoses
+      };
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return seedDB();
+        const parsed = JSON.parse(raw);
+        if (!parsed || parsed.version !== DB_VERSION || !Array.isArray(parsed.patients)) return seedDB();
+        return parsed;
+      } catch (e) {
+        return seedDB();
+      }
+    }
+    let db = loadDB();
+    function saveDB() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      } catch (e) {
+        toast('Ma’lumotlarni saqlash imkoni bo‘lmadi.', 'error');
+      }
+    }
+    function resetDB() {
+      db = seedDB();
+      saveDB();
+      toast('Demo ma’lumotlar tiklandi.');
+      render();
+    }
+
+    /* ---------- Yordamchi qidiruvlar ---------- */
+    const patientById = id => db.patients.find(p => p.id === id);
+    const doctorById = id => db.doctors.find(d => d.id === id);
+    const serviceById = id => db.services.find(s => s.id === id);
+    const patientName = id => { const p = patientById(id); return p ? `${p.firstName} ${p.lastName}` : 'Noma’lum bemor'; };
+    const doctorName = id => { const d = doctorById(id); return d ? `${d.firstName} ${d.lastName}` : 'Noma’lum shifokor'; };
+    const serviceName = id => { const s = serviceById(id); return s ? s.name : 'Xizmat ko‘rsatilmagan'; };
+    const doctorSpecialty = id => { const d = doctorById(id); return d ? d.specialty : ''; };
+    function lastVisit(patientId) {
+      const list = db.appointments.filter(a => a.patientId === patientId && a.status === 'completed' && a.date <= TODAY).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+      return list[0] || null;
+    }
+    function patientDiagnoses(patientId) {
+      return db.diagnoses.filter(d => d.patientId === patientId).sort((a, b) => b.date.localeCompare(a.date));
+    }
+    function patientAppointments(patientId) {
+      return db.appointments.filter(a => a.patientId === patientId).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+    }
+
+    /* ---------- Navigatsiya ---------- */
+    const NAV = [
+      { label: 'Asosiy', items: [
+        { id: 'dashboard', label: 'Boshqaruv paneli', icon: 'grid' },
+        { id: 'appointments', label: 'Qabullar', icon: 'calendar' },
+        { id: 'patients', label: 'Bemorlar', icon: 'users' },
+        { id: 'doctors', label: 'Shifokorlar', icon: 'stethoscope' }
+      ] },
+      { label: 'Klinika', items: [
+        { id: 'diagnoses', label: 'Tashxislar', icon: 'clipboard' },
+        { id: 'services', label: 'Xizmatlar', icon: 'briefcase' },
+        { id: 'reports', label: 'Hisobotlar', icon: 'chart' }
+      ] },
+      { label: 'Tizim', items: [
+        { id: 'settings', label: 'Sozlamalar', icon: 'settings' }
+      ] }
+    ];
+    const VALID_VIEWS = NAV.flatMap(g => g.items.map(i => i.id));
+    const VIEW_TITLES = {
+      dashboard: 'Boshqaruv paneli', appointments: 'Qabullar', patients: 'Bemorlar', doctors: 'Shifokorlar',
+      diagnoses: 'Tashxislar', services: 'Xizmatlar', reports: 'Hisobotlar', settings: 'Sozlamalar'
+    };
+    const state = {
+      view: 'dashboard',
+      apptFilter: 'today',
+      apptQuery: '',
+      apptDoctor: 'all',
+      apptPage: 1,
+      patientQuery: '',
+      patientGender: 'all',
+      patientPage: 1,
+      doctorQuery: '',
+      doctorSpecialty: 'all',
+      diagnosisQuery: '',
+      diagnosisStatus: 'all',
+      diagnosisPage: 1,
+      serviceQuery: '',
+      notifOpen: false,
+      searchOpen: false
+    };
+    let filterTimer = null;
+
+    function currentViewFromHash() {
+      const v = (location.hash || '').replace(/^#/, '');
+      return VALID_VIEWS.includes(v) ? v : 'dashboard';
+    }
+    function renderNav() {
+      const todayCount = db.appointments.filter(a => a.date === TODAY).length;
+      const diagCount = db.diagnoses.filter(d => d.status === 'monitoring').length;
+      const html = NAV.map(group => `
+        <div class="nav-section">
+          <div class="nav-label">${group.label}</div>
+          <div class="nav-list">
+            ${group.items.map(item => `
+              <a class="nav-item ${state.view === item.id ? 'active' : ''}" href="#${item.id}" onclick="nav('${item.id}'); return false;">
+                ${icon(item.icon, 18)}
+                <span>${item.label}</span>
+                ${item.id === 'appointments' ? `<span class="nav-badge">${todayCount}</span>` : ''}
+                ${item.id === 'diagnoses' && diagCount ? `<span class="nav-badge">${diagCount}</span>` : ''}
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('sidebarNav').innerHTML = html;
+    }
+    function nav(view) {
+      if (!VALID_VIEWS.includes(view)) view = 'dashboard';
+      state.view = view;
+      state.apptPage = 1;
+      state.patientPage = 1;
+      state.diagnosisPage = 1;
+      if (location.hash !== '#' + view) history.replaceState(null, '', '#' + view);
+      document.title = `${VIEW_TITLES[view]} — Sarvoniz Clinic`;
+      toggleSidebar(false);
+      closeSearch();
+      render();
+      const main = document.getElementById('view');
+      if (main) main.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function toggleSidebar(force) {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('mobileOverlay');
+      const open = typeof force === 'boolean' ? force : !sidebar.classList.contains('open');
+      sidebar.classList.toggle('open', open);
+      overlay.classList.toggle('open', open);
+    }
+    function renderTopbar() {
+      const d = parseISO(TODAY);
+      document.getElementById('topbarDate').textContent = `${formatDate(TODAY, 'long')}, ${WEEKDAYS[d.getDay()]}`;
+    }
+    function render() {
+      renderNav();
+      renderTopbar();
+      const view = document.getElementById('view');
+      let html = '';
+      if (state.view === 'dashboard') html = viewDashboard();
+      else if (state.view === 'appointments') html = viewAppointments();
+      else if (state.view === 'patients') html = viewPatients();
+      else if (state.view === 'doctors') html = viewDoctors();
+      else if (state.view === 'diagnoses') html = viewDiagnoses();
+      else if (state.view === 'services') html = viewServices();
+      else if (state.view === 'reports') html = viewReports();
+      else html = viewSettings();
+      view.innerHTML = `<div>${html}</div>`;
+      renderNotifications();
+    }
+    function setChartRange() { /* zaxira: kelgusi versiyada 30 kunlik diapazon */ }
+
+    /* ---------- Umumiy komponentlar ---------- */
+    function pageHead(eyebrow, title, subtitle, actions) {
+      return `
+        <div class="page-head">
+          <div>
+            <div class="page-eyebrow">${eyebrow}</div>
+            <h1>${title}</h1>
+            <p>${subtitle}</p>
+          </div>
+          <div class="page-actions">${actions || ''}</div>
+        </div>
+      `;
+    }
+    function emptyState(text, sub) {
+      return `<div class="empty-row">${icon('search', 32)}<strong>${text}</strong><span>${sub || ''}</span></div>`;
+    }
+    function pagination(total, page, perPage, pageKey) {
+      const pages = Math.max(1, Math.ceil(total / perPage));
+      if (total <= perPage) return `<div class="pagination"><div class="pagination-info"><b>${total}</b> ta yozuv</div><div class="pagination-buttons"><span class="page-btn active">1</span></div></div>`;
+      const from = (page - 1) * perPage + 1;
+      const to = Math.min(total, page * perPage);
+      let nums = [];
+      const start = Math.max(1, Math.min(page - 2, pages - 4));
+      const end = Math.min(pages, start + 4);
+      for (let i = start; i <= end; i++) nums.push(i);
+      return `
+        <div class="pagination">
+          <div class="pagination-info"><b>${from}–${to}</b> / ${total} ta yozuv</div>
+          <div class="pagination-buttons">
+            <button class="page-btn" ${page <= 1 ? 'disabled' : ''} onclick="setPage('${pageKey}', ${page - 1})" aria-label="Oldingi">${icon('chevronLeft', 13)}</button>
+            ${nums.map(n => `<button class="page-btn ${n === page ? 'active' : ''}" onclick="setPage('${pageKey}', ${n})">${n}</button>`).join('')}
+            <button class="page-btn" ${page >= pages ? 'disabled' : ''} onclick="setPage('${pageKey}', ${page + 1})" aria-label="Keyingi">${icon('chevronRight', 13)}</button>
+          </div>
+        </div>
+      `;
+    }
+    function setPage(key, n) {
+      const per = key === 'apptPage' ? 10 : 10;
+      let total = 0;
+      if (key === 'apptPage') total = filteredAppointments().length;
+      if (key === 'patientPage') total = filteredPatients().length;
+      if (key === 'diagnosisPage') total = filteredDiagnoses().length;
+      const pages = Math.max(1, Math.ceil(total / per));
+      state[key] = Math.max(1, Math.min(n, pages));
+      render();
+    }
+    function onFilterInput(el, key, pageKey) {
+      state[key] = el.value;
+      if (pageKey) state[pageKey] = 1;
+      const id = el.id;
+      const pos = el.selectionStart;
+      clearTimeout(filterTimer);
+      filterTimer = setTimeout(() => {
+        render();
+        const next = document.getElementById(id);
+        if (next) {
+          next.focus();
+          try { next.setSelectionRange(pos, pos); } catch (e) { /* select uchun */ }
+        }
+      }, 190);
+    }
+    function setFilter(key, value, pageKey) {
+      state[key] = value;
+      if (pageKey) state[pageKey] = 1;
+      render();
+    }
+
+    /* ---------- Grafiklar ---------- */
+    function barChartSvg(items, opts) {
+      const o = opts || {};
+      const W = 680, H = o.height || 218;
+      const padL = 34, padR = 8, padT = 20, padB = 34;
+      const innerW = W - padL - padR, innerH = H - padT - padB;
+      const max = Math.max(...items.map(i => i.value), 1);
+      const niceMax = Math.max(4, Math.ceil(max / 4) * 4);
+      const step = innerW / items.length;
+      const bw = Math.min(54, step * 0.48);
+      let s = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || 'Diagramma')}">`;
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + innerH - (innerH * i / 4);
+        const val = Math.round(niceMax * i / 4);
+        s += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#edf2f3" stroke-width="1"/>`;
+        s += `<text x="${padL - 8}" y="${y + 3.5}" text-anchor="end" font-size="9" fill="#91a1a5">${o.formatY ? o.formatY(val) : val}</text>`;
+      }
+      items.forEach((item, i) => {
+        const x = padL + i * step + (step - bw) / 2;
+        const bh = Math.max(3, (item.value / niceMax) * innerH);
+        const y = padT + innerH - bh;
+        s += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="6" fill="${item.color || o.color || '#0f766e'}" opacity="${item.value ? '1' : '.35'}"/>`;
+        s += `<text x="${x + bw / 2}" y="${y - 7}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#29434a">${o.formatValue ? o.formatValue(item.value) : item.value}</text>`;
+        s += `<text x="${x + bw / 2}" y="${H - 13}" text-anchor="middle" font-size="9" fill="#7b8e93">${esc(item.label)}</text>`;
+      });
+      s += '</svg>';
+      return s;
+    }
+    function donutSvg(items, size) {
+      const S = size || 148;
+      const r = 54, cx = S / 2, cy = S / 2, C = 2 * Math.PI * r;
+      const total = items.reduce((a, b) => a + b.value, 0) || 1;
+      let offset = 0;
+      let s = `<svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" role="img" aria-label="Ulushlar diagrammasi">`;
+      s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#eef3f4" stroke-width="17"/>`;
+      items.forEach(item => {
+        const len = (item.value / total) * C;
+        s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${item.color}" stroke-width="17" stroke-linecap="butt" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})"/>`;
+        offset += len;
+      });
+      const centerValue = total >= 1000000 ? (total / 1000000).toFixed(1).replace('.', ',') : String(total);
+      const centerUnit = total >= 1000000 ? 'mln so‘m' : 'JAMI';
+      s += `<text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="17" font-weight="700" fill="#142a30">${centerValue}</text>`;
+      s += `<text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="8" fill="#7b8e93">${centerUnit}</text>`;
+      s += '</svg>';
+      return s;
+    }
+
+    /* ---------- Dashboard ---------- */
+    function revenueForMonth(key) {
+      return db.appointments.filter(a => monthKey(a.date) === key && a.status === 'completed').reduce((sum, a) => sum + (serviceById(a.serviceId)?.price || 0), 0);
+    }
+    function revenueBetween(start, end) {
+      return db.appointments.filter(a => a.date >= start && a.date <= end && a.status === 'completed').reduce((sum, a) => sum + (serviceById(a.serviceId)?.price || 0), 0);
+    }
+    function lastSevenDays() {
+      const out = [];
+      for (let i = 6; i >= 0; i--) {
+        const date = addDays(TODAY, -i);
+        out.push({
+          date,
+          label: `${formatDate(date, 'weekday').slice(0, 3)} ${parseISO(date).getDate()}`,
+          value: db.appointments.filter(a => a.date === date && a.status !== 'cancelled').length
+        });
+      }
+      return out;
+    }
+    function viewDashboard() {
+      const totalPatients = db.patients.length;
+      const activeDoctors = db.doctors.filter(d => d.status === 'active').length;
+      const todays = db.appointments.filter(a => a.date === TODAY);
+      const completedToday = todays.filter(a => a.status === 'completed').length;
+      const waitingToday = todays.filter(a => a.status === 'planned').length;
+      const monthRevenue = revenueBetween(addDays(TODAY, -29), TODAY);
+      const prevRevenue = revenueBetween(addDays(TODAY, -59), addDays(TODAY, -30));
+      const revenueTrend = prevRevenue ? Math.round(((monthRevenue - prevRevenue) / prevRevenue) * 100) : 0;
+      const newPatients = db.patients.filter(p => monthKey(p.createdAt) === CURRENT_MONTH).length;
+      const upcoming = todays.filter(a => ['planned', 'ongoing'].includes(a.status)).sort((a, b) => a.time.localeCompare(b.time)).slice(0, 5);
+      const recent = db.patients.slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 5);
+      const doctorsOnDuty = db.doctors.filter(d => d.status === 'active').slice(0, 4);
+      return `
+        ${pageHead('Umumiy ko‘rinish', 'Boshqaruv paneli', 'Klinika ishlarining bugungi holati va asosiy ko‘rsatkichlari.', `
+          <button class="btn" onclick="exportDashboardCSV()">${icon('download', 16)} Hisobotni yuklash</button>
+          <button class="btn primary" onclick="openAppointmentModal()">${icon('plus', 16)} Yangi qabul</button>
+        `)}
+        <div class="stat-grid">
+          <div class="stat-card" style="--stat-soft:#e4f3f0;--stat-color:#0f766e">
+            <div class="stat-top"><span class="stat-label">Jami bemorlar</span><span class="stat-icon">${icon('users', 18)}</span></div>
+            <div class="stat-value">${totalPatients}</div>
+            <div class="stat-meta"><span class="trend">${icon('arrowUp', 12)} +${newPatients} shu oy</span><span>ro‘yxatga olingan</span></div>
+          </div>
+          <div class="stat-card" style="--stat-soft:#e9f1f9;--stat-color:#3b6fa8">
+            <div class="stat-top"><span class="stat-label">Faol shifokorlar</span><span class="stat-icon">${icon('stethoscope', 18)}</span></div>
+            <div class="stat-value">${activeDoctors}</div>
+            <div class="stat-meta"><span class="trend">${icon('check', 12)} ${db.doctors.length - activeDoctors} ta ta’tilda</span><span>mutaxassis</span></div>
+          </div>
+          <div class="stat-card" style="--stat-soft:#fcf2df;--stat-color:#b37816">
+            <div class="stat-top"><span class="stat-label">Bugungi qabullar</span><span class="stat-icon">${icon('calendar', 18)}</span></div>
+            <div class="stat-value">${todays.length}</div>
+            <div class="stat-meta"><span class="trend">${icon('check', 12)} ${completedToday} yakunlandi</span><span>${waitingToday} kutmoqda</span></div>
+          </div>
+          <div class="stat-card" style="--stat-soft:#f1ebf8;--stat-color:#7c5aa6">
+            <div class="stat-top"><span class="stat-label">30 kunlik tushum</span><span class="stat-icon">${icon('wallet', 18)}</span></div>
+            <div class="stat-value">${compactMoney(monthRevenue)}</div>
+            <div class="stat-meta"><span class="trend ${revenueTrend < 0 ? 'down' : ''}">${icon(revenueTrend < 0 ? 'arrowDown' : 'arrowUp', 12)} ${revenueTrend > 0 ? '+' : ''}${revenueTrend}%</span><span>oldingi 30 kunga nisbatan</span></div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Qabullar dinamikasi</h2>
+                <p class="card-sub">So‘nggi 7 kun bo‘yicha tashriflar soni</p>
+              </div>
+              <div class="chart-legend"><span><span class="legend-dot" style="background:#0f766e"></span>Qabullar</span></div>
+            </div>
+            <div class="card-body">
+              ${barChartSvg(lastSevenDays(), { height: 224, color: '#0f766e', label: 'So‘nggi 7 kundagi qabullar' })}
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Bugungi navbat</h2>
+                <p class="card-sub">${upcoming.length ? `${upcoming.length} ta yaqin qabul` : 'Barcha qabullar yakunlangan'}</p>
+              </div>
+              <button class="card-link" onclick="nav('appointments')">Barchasi ${icon('arrowRight', 13)}</button>
+            </div>
+            <div class="card-body" style="padding-top:8px">
+              ${upcoming.length ? `<div class="schedule-list">${upcoming.map(a => {
+                const p = patientById(a.patientId);
+                return `
+                  <div class="schedule-item">
+                    <span class="schedule-time">${a.time}</span>
+                    <span class="schedule-line" style="background:${a.status === 'ongoing' ? '#9fc8e8' : '#cfe8e4'}"></span>
+                    ${p ? avatar(p.firstName, p.lastName) : ''}
+                    <div class="schedule-main">
+                      <div class="schedule-name">${p ? esc(p.firstName + ' ' + p.lastName) : '—'}</div>
+                      <div class="schedule-sub">${esc(serviceName(a.serviceId))}</div>
+                    </div>
+                    <div class="schedule-status">${statusPill(a.status)}</div>
+                  </div>
+                `;
+              }).join('')}</div>` : emptyState('Yaqin qabullar yo‘q', 'Bugungi barcha tashriflar yakunlangan.')}
+            </div>
+          </section>
+        </div>
+
+        <div class="dashboard-grid equal">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Navbatchi shifokorlar</h2>
+                <p class="card-sub">Bugun qabul qilayotgan mutaxassislar</p>
+              </div>
+              <button class="card-link" onclick="nav('doctors')">Barchasi ${icon('arrowRight', 13)}</button>
+            </div>
+            <div class="card-body">
+              <div class="doctor-mini-grid">
+                ${doctorsOnDuty.map(d => `
+                  <div class="doctor-mini">
+                    ${avatar(d.firstName, d.lastName)}
+                    <div style="min-width:0;flex:1">
+                      <div class="doctor-mini-name">${esc(d.firstName + ' ' + d.lastName)}</div>
+                      <div class="doctor-mini-sub">${esc(d.specialty)} · ${d.room}-xona</div>
+                    </div>
+                    <span class="online-dot" title="Faol"></span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <section class="card table-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">So‘nggi bemorlar</h2>
+                <p class="card-sub">Yaqinda ro‘yxatga olingan bemorlar</p>
+              </div>
+              <button class="card-link" onclick="nav('patients')">Barchasi ${icon('arrowRight', 13)}</button>
+            </div>
+            <div class="table-wrap" style="margin-top:12px">
+              <table>
+                <thead><tr><th>Bemor</th><th>Telefon</th><th>Ro‘yxatga olingan</th><th style="text-align:right">Amal</th></tr></thead>
+                <tbody>
+                  ${recent.map(p => `
+                    <tr>
+                      <td><div class="table-person">${avatar(p.firstName, p.lastName)}<div><div class="table-person-name">${esc(p.firstName + ' ' + p.lastName)}</div><div class="table-person-sub">${p.id} · ${ageOf(p.birthDate)} yosh</div></div></div></td>
+                      <td class="nowrap">${esc(p.phone)}</td>
+                      <td class="nowrap">${formatDate(p.createdAt)}</td>
+                      <td><div class="table-actions"><button class="icon-btn" onclick="openPatientView('${p.id}')" title="Ko‘rish">${icon('eye', 15)}</button></div></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /* ---------- Qabullar ---------- */
+    function filteredAppointments() {
+      let list = db.appointments.slice();
+      if (state.apptFilter === 'today') list = list.filter(a => a.date === TODAY);
+      else if (state.apptFilter !== 'all') list = list.filter(a => a.status === state.apptFilter);
+      if (state.apptDoctor !== 'all') list = list.filter(a => a.doctorId === state.apptDoctor);
+      const q = state.apptQuery.trim().toLowerCase();
+      if (q) {
+        list = list.filter(a => `${patientName(a.patientId)} ${doctorName(a.doctorId)} ${serviceName(a.serviceId)} ${a.id}`.toLowerCase().includes(q));
+      }
+      list.sort((a, b) => {
+        const av = a.date + a.time, bv = b.date + b.time;
+        return state.apptFilter === 'today' ? av.localeCompare(bv) : bv.localeCompare(av);
+      });
+      return list;
+    }
+    function viewAppointments() {
+      const all = db.appointments;
+      const counts = {
+        today: all.filter(a => a.date === TODAY).length,
+        planned: all.filter(a => a.status === 'planned').length,
+        completed: all.filter(a => a.status === 'completed').length,
+        cancelled: all.filter(a => a.status === 'cancelled').length,
+        all: all.length
+      };
+      const tabs = [
+        ['today', 'Bugun'], ['planned', 'Rejalashtirilgan'], ['completed', 'Yakunlangan'], ['cancelled', 'Bekor qilingan'], ['all', 'Barchasi']
+      ];
+      const list = filteredAppointments();
+      const page = state.apptPage;
+      const perPage = 10;
+      const rows = list.slice((page - 1) * perPage, page * perPage);
+      return `
+        ${pageHead('Qabul boshqaruvi', 'Qabullar', 'Bemorlarni qabulga yozish, vaqtni rejalashtirish va holatni nazorat qilish.', `
+          <button class="btn" onclick="exportAppointmentsCSV()">${icon('download', 16)} CSV</button>
+          <button class="btn primary" onclick="openAppointmentModal()">${icon('plus', 16)} Yangi qabul</button>
+        `)}
+        <section class="card table-card">
+          <div class="filter-tabs">
+            ${tabs.map(([key, label]) => `
+              <button class="filter-tab ${state.apptFilter === key ? 'active' : ''}" onclick="setFilter('apptFilter','${key}','apptPage')">
+                ${label}<span class="count">${counts[key]}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="toolbar">
+            <div class="search-box">
+              ${icon('search', 15)}
+              <input id="apptSearch" type="search" placeholder="Bemor, shifokor yoki xizmat..." value="${esc(state.apptQuery)}" oninput="onFilterInput(this,'apptQuery','apptPage')">
+            </div>
+            <select onchange="setFilter('apptDoctor', this.value, 'apptPage')" aria-label="Shifokor bo‘yicha filtr">
+              <option value="all">Barcha shifokorlar</option>
+              ${db.doctors.map(d => `<option value="${d.id}" ${state.apptDoctor === d.id ? 'selected' : ''}>${esc(d.firstName + ' ' + d.lastName)}</option>`).join('')}
+            </select>
+            <div class="spacer"></div>
+            <span class="text-muted" style="font-size:10.5px">${list.length} ta natija</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Bemor</th><th>Shifokor</th><th>Xizmat</th><th>Sana / vaqt</th><th>Holat</th><th style="text-align:right">Amallar</th></tr>
+              </thead>
+              <tbody>
+                ${rows.length ? rows.map(a => {
+                  const p = patientById(a.patientId);
+                  const d = doctorById(a.doctorId);
+                  return `
+                    <tr>
+                      <td>
+                        <div class="table-person">
+                          ${p ? avatar(p.firstName, p.lastName) : ''}
+                          <div>
+                            <div class="table-person-name">${p ? esc(p.firstName + ' ' + p.lastName) : '—'}</div>
+                            <div class="table-person-sub">${p ? esc(p.phone) : ''}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td><div class="table-main">${d ? esc(d.firstName + ' ' + d.lastName) : '—'}</div><div class="table-sub">${d ? esc(d.specialty) : ''}</div></td>
+                      <td><div class="table-main">${esc(serviceName(a.serviceId))}</div><div class="table-sub">${formatMoney(serviceById(a.serviceId)?.price || 0)}</div></td>
+                      <td class="nowrap"><div class="table-main">${a.date === TODAY ? 'Bugun' : formatDate(a.date)}</div><div class="table-sub">${a.time}</div></td>
+                      <td>${statusPill(a.status)}</td>
+                      <td>
+                        <div class="table-actions">
+                          <button class="icon-btn" onclick="openAppointmentView('${a.id}')" title="Ko‘rish">${icon('eye', 15)}</button>
+                          <button class="icon-btn" onclick="openAppointmentModal('${a.id}')" title="Tahrirlash">${icon('edit', 15)}</button>
+                          <button class="icon-btn danger" onclick="deleteAppointment('${a.id}')" title="O‘chirish">${icon('trash', 15)}</button>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join('') : `<tr><td colspan="6">${emptyState('Qabullar topilmadi', 'Filtrlarni o‘zgartirib qayta urinib ko‘ring.')}</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+          ${pagination(list.length, page, perPage, 'apptPage')}
+        </section>
+      `;
+    }
+
+    /* ---------- Bemorlar ---------- */
+    function filteredPatients() {
+      let list = db.patients.slice();
+      if (state.patientGender !== 'all') list = list.filter(p => p.gender === state.patientGender);
+      const q = state.patientQuery.trim().toLowerCase();
+      if (q) list = list.filter(p => `${p.firstName} ${p.lastName} ${p.phone} ${p.id}`.toLowerCase().includes(q));
+      return list.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    }
+    function viewPatients() {
+      const list = filteredPatients();
+      const page = state.patientPage;
+      const perPage = 10;
+      const rows = list.slice((page - 1) * perPage, page * perPage);
+      const newThisMonth = db.patients.filter(p => monthKey(p.createdAt) === CURRENT_MONTH).length;
+      return `
+        ${pageHead('Bemorlar bazasi', 'Bemorlar', 'Bemor kartalarini yuritish, aloqa ma’lumotlari va tashriflar tarixini ko‘rish.', `
+          <button class="btn" onclick="exportPatientsCSV()">${icon('download', 16)} CSV</button>
+          <button class="btn primary" onclick="openPatientModal()">${icon('userPlus', 16)} Yangi bemor</button>
+        `)}
+        <div class="stat-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          <div class="stat-card" style="--stat-soft:#e4f3f0;--stat-color:#0f766e">
+            <div class="stat-top"><span class="stat-label">Jami bemorlar</span><span class="stat-icon">${icon('users', 18)}</span></div>
+            <div class="stat-value">${db.patients.length}</div>
+            <div class="stat-meta"><span class="trend">${icon('arrowUp', 12)} +${newThisMonth} shu oy</span></div>
+          </div>
+          <div class="stat-card" style="--stat-soft:#e9f1f9;--stat-color:#3b6fa8">
+            <div class="stat-top"><span class="stat-label">Tashxis yozuvlari</span><span class="stat-icon">${icon('clipboard', 18)}</span></div>
+            <div class="stat-value">${db.diagnoses.length}</div>
+            <div class="stat-meta"><span>${db.diagnoses.filter(d => d.status === 'monitoring').length} ta kuzatuvda</span></div>
+          </div>
+          <div class="stat-card" style="--stat-soft:#fcf2df;--stat-color:#b37816">
+            <div class="stat-top"><span class="stat-label">O‘rtacha yosh</span><span class="stat-icon">${icon('activity', 18)}</span></div>
+            <div class="stat-value">${Math.round(db.patients.reduce((s, p) => s + ageOf(p.birthDate), 0) / Math.max(1, db.patients.length))}</div>
+            <div class="stat-meta"><span>yosh · barcha bemorlar bo‘yicha</span></div>
+          </div>
+        </div>
+        <section class="card table-card">
+          <div class="toolbar">
+            <div class="search-box">
+              ${icon('search', 15)}
+              <input id="patientSearch" type="search" placeholder="Ism, telefon yoki ID bo‘yicha qidirish..." value="${esc(state.patientQuery)}" oninput="onFilterInput(this,'patientQuery','patientPage')">
+            </div>
+            <select onchange="setFilter('patientGender', this.value, 'patientPage')" aria-label="Jins bo‘yicha filtr">
+              <option value="all" ${state.patientGender === 'all' ? 'selected' : ''}>Barcha bemorlar</option>
+              <option value="female" ${state.patientGender === 'female' ? 'selected' : ''}>Ayollar</option>
+              <option value="male" ${state.patientGender === 'male' ? 'selected' : ''}>Erkaklar</option>
+            </select>
+            <div class="spacer"></div>
+            <span class="text-muted" style="font-size:10.5px">${list.length} ta natija</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Bemor</th><th>Telefon</th><th>Yosh / jins</th><th>Oxirgi tashrif</th><th>Tashxislar</th><th style="text-align:right">Amallar</th></tr></thead>
+              <tbody>
+                ${rows.length ? rows.map(p => {
+                  const lv = lastVisit(p.id);
+                  const dg = patientDiagnoses(p.id);
+                  return `
+                    <tr>
+                      <td>
+                        <div class="table-person">
+                          ${avatar(p.firstName, p.lastName)}
+                          <div>
+                            <div class="table-person-name">${esc(p.firstName + ' ' + p.lastName)}</div>
+                            <div class="table-person-sub">${p.id} · ${esc(p.address.split(',')[0])}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="nowrap">${esc(p.phone)}</td>
+                      <td class="nowrap"><div class="table-main">${ageOf(p.birthDate)} yosh</div><div class="table-sub">${p.gender === 'female' ? 'Ayol' : 'Erkak'}</div></td>
+                      <td class="nowrap">${lv ? `<div class="table-main">${formatDate(lv.date)}</div><div class="table-sub">${esc(serviceName(lv.serviceId))}</div>` : '<span class="text-muted">Tashrif yo‘q</span>'}</td>
+                      <td>${dg.length ? `<span class="pill ${dg[0].status === 'monitoring' ? 'amber' : 'green'}">${dg.length} ta yozuv</span>` : '<span class="text-muted">—</span>'}</td>
+                      <td>
+                        <div class="table-actions">
+                          <button class="icon-btn" onclick="openPatientView('${p.id}')" title="Ko‘rish">${icon('eye', 15)}</button>
+                          <button class="icon-btn" onclick="openPatientModal('${p.id}')" title="Tahrirlash">${icon('edit', 15)}</button>
+                          <button class="icon-btn danger" onclick="deletePatient('${p.id}')" title="O‘chirish">${icon('trash', 15)}</button>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join('') : `<tr><td colspan="6">${emptyState('Bemor topilmadi', 'Qidiruv so‘zini yoki filtrni o‘zgartirib ko‘ring.')}</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+          ${pagination(list.length, page, perPage, 'patientPage')}
+        </section>
+      `;
+    }
+
+    /* ---------- Shifokorlar ---------- */
+    function filteredDoctors() {
+      let list = db.doctors.slice();
+      if (state.doctorSpecialty !== 'all') list = list.filter(d => d.specialty === state.doctorSpecialty);
+      const q = state.doctorQuery.trim().toLowerCase();
+      if (q) list = list.filter(d => `${d.firstName} ${d.lastName} ${d.specialty} ${d.phone}`.toLowerCase().includes(q));
+      return list;
+    }
+    function doctorTodayCount(id) {
+      return db.appointments.filter(a => a.doctorId === id && a.date === TODAY && a.status !== 'cancelled').length;
+    }
+    function nextDoctorAppointment(id) {
+      return db.appointments.filter(a => a.doctorId === id && a.date === TODAY && ['planned', 'ongoing'].includes(a.status)).sort((a, b) => a.time.localeCompare(b.time))[0];
+    }
+    function viewDoctors() {
+      const list = filteredDoctors();
+      const specialties = [...new Set(db.doctors.map(d => d.specialty))].sort();
+      const active = db.doctors.filter(d => d.status === 'active').length;
+      return `
+        ${pageHead('Mutaxassislar', 'Shifokorlar', 'Shifokorlar ro‘yxati, ish jadvali, tajribasi va qabul yuklamasini boshqarish.', `
+          <button class="btn primary" onclick="openDoctorModal()">${icon('plus', 16)} Yangi shifokor</button>
+        `)}
+        <div class="stat-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          <div class="stat-card" style="--stat-soft:#e4f3f0;--stat-color:#0f766e">
+            <div class="stat-top"><span class="stat-label">Jami shifokorlar</span><span class="stat-icon">${icon('stethoscope', 18)}</span></div>
+            <div class="stat-value">${db.doctors.length}</div>
+            <div class="stat-meta"><span class="trend">${icon('check', 12)} ${active} ta faol</span></div>
+          </div>
+          <div class="stat-card" style="--stat-soft:#e9f1f9;--stat-color:#3b6fa8">
+            <div class="stat-top"><span class="stat-label">Bugungi yuklama</span><span class="stat-icon">${icon('calendar', 18)}</span></div>
+            <div class="stat-value">${db.appointments.filter(a => a.date === TODAY && a.status !== 'cancelled').length}</div>
+            <div class="stat-meta"><span>ta qabul rejalashtirilgan</span></div>
+          </div>
+          <div class="stat-card" style="--stat-soft:#fcf2df;--stat-color:#b37816">
+            <div class="stat-top"><span class="stat-label">O‘rtacha tajriba</span><span class="stat-icon">${icon('star', 18)}</span></div>
+            <div class="stat-value">${Math.round(db.doctors.reduce((s, d) => s + d.experience, 0) / Math.max(1, db.doctors.length))} yil</div>
+            <div class="stat-meta"><span>mutaxassislar bo‘yicha</span></div>
+          </div>
+        </div>
+        <div class="toolbar" style="border:1px solid var(--line);border-radius:14px;margin-bottom:16px;background:#fff">
+          <div class="search-box">
+            ${icon('search', 15)}
+            <input id="doctorSearch" type="search" placeholder="Shifokor ismi yoki mutaxassisligi..." value="${esc(state.doctorQuery)}" oninput="onFilterInput(this,'doctorQuery',null)">
+          </div>
+          <select onchange="setFilter('doctorSpecialty', this.value, null)" aria-label="Mutaxassislik filtri">
+            <option value="all">Barcha mutaxassisliklar</option>
+            ${specialties.map(s => `<option value="${esc(s)}" ${state.doctorSpecialty === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
+          </select>
+          <div class="spacer"></div>
+          <span class="text-muted" style="font-size:10.5px">${list.length} ta shifokor</span>
+        </div>
+        ${list.length ? `<div class="doctor-grid">
+          ${list.map(d => {
+            const next = nextDoctorAppointment(d.id);
+            const activeDoc = d.status === 'active';
+            return `
+              <article class="doctor-card" style="--doc-soft:${activeDoc ? '#e7f5f1' : '#f1f4f5'}">
+                <div class="doctor-card-top">
+                  ${avatar(d.firstName, d.lastName, 'square')}
+                  <span class="doctor-status ${activeDoc ? '' : 'off'}"><span class="status-dot"></span>${activeDoc ? 'Faol' : 'Ta’tilda'}</span>
+                </div>
+                <h3 class="doctor-name">${esc(d.firstName + ' ' + d.lastName)}</h3>
+                <div class="doctor-spec">${esc(d.specialty)} · ${d.room}-xona</div>
+                <div class="doctor-meta">
+                  <div class="doctor-meta-item">
+                    <div class="doctor-meta-label">Tajriba</div>
+                    <div class="doctor-meta-value">${d.experience} yil</div>
+                  </div>
+                  <div class="doctor-meta-item">
+                    <div class="doctor-meta-label">Reyting</div>
+                    <div class="doctor-meta-value">${icon('star', 11)} ${d.rating.toFixed(1)}</div>
+                  </div>
+                  <div class="doctor-meta-item">
+                    <div class="doctor-meta-label">Bugun</div>
+                    <div class="doctor-meta-value">${doctorTodayCount(d.id)} qabul</div>
+                  </div>
+                </div>
+                <div class="doctor-contact">${icon('phone', 13)} ${esc(d.phone)}</div>
+                <div class="doctor-contact">${icon('clock', 13)} ${next ? `Keyingi qabul: ${next.time}` : 'Bugun bo‘sh'}</div>
+                <div class="doctor-card-actions">
+                  <button class="btn sm soft" onclick="openAppointmentModal(null,'', '${d.id}')">${icon('calendar', 14)} Qabulga yozish</button>
+                  <button class="icon-btn" onclick="openDoctorModal('${d.id}')" title="Tahrirlash">${icon('edit', 15)}</button>
+                  <button class="icon-btn" onclick="deleteDoctor('${d.id}')" title="O‘chirish">${icon('trash', 15)}</button>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>` : `<div class="card">${emptyState('Shifokor topilmadi', 'Qidiruv yoki mutaxassislik filtrini o‘zgartiring.')}</div>`}
+      `;
+    }
+
+    /* ---------- Tashxislar ---------- */
+    function filteredDiagnoses() {
+      let list = db.diagnoses.slice();
+      if (state.diagnosisStatus !== 'all') list = list.filter(d => d.status === state.diagnosisStatus);
+      const q = state.diagnosisQuery.trim().toLowerCase();
+      if (q) list = list.filter(d => `${d.icd} ${d.title} ${patientName(d.patientId)} ${doctorName(d.doctorId)}`.toLowerCase().includes(q));
+      return list.sort((a, b) => b.date.localeCompare(a.date));
+    }
+    function viewDiagnoses() {
+      const list = filteredDiagnoses();
+      const page = state.diagnosisPage;
+      const perPage = 10;
+      const rows = list.slice((page - 1) * perPage, page * perPage);
+      return `
+        ${pageHead('Tibbiy yozuvlar', 'Tashxislar', 'ICD-10 asosida tashxislarni qayd etish, shifokor va bemor bo‘yicha kuzatish.', `
+          <button class="btn" onclick="exportDiagnosesCSV()">${icon('download', 16)} CSV</button>
+          <button class="btn primary" onclick="openDiagnosisModal()">${icon('plus', 16)} Tashxis qo‘shish</button>
+        `)}
+        <div class="stat-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          <div class="stat-card" style="--stat-soft:#e4f3f0;--stat-color:#0f766e">
+            <div class="stat-top"><span class="stat-label">Jami tashxislar</span><span class="stat-icon">${icon('clipboard', 18)}</span></div>
+            <div class="stat-value">${db.diagnoses.length}</div>
+            <div class="stat-meta"><span>barcha tibbiy yozuvlar</span></div>
+          </div>
+          <div class="stat-card" style="--stat-soft:#e9f1f9;--stat-color:#3b6fa8">
+            <div class="stat-top"><span class="stat-label">Tasdiqlangan</span><span class="stat-icon">${icon('check', 18)}</span></div>
+            <div class="stat-value">${db.diagnoses.filter(d => d.status === 'confirmed').length}</div>
+            <div class="stat-meta"><span>laboratoriya va ko‘rik asosida</span></div>
+          </div>
+          <div class="stat-card" style="--stat-soft:#fcf2df;--stat-color:#b37816">
+            <div class="stat-top"><span class="stat-label">Kuzatuvda</span><span class="stat-icon">${icon('activity', 18)}</span></div>
+            <div class="stat-value">${db.diagnoses.filter(d => d.status === 'monitoring').length}</div>
+            <div class="stat-meta"><span>takroriy tashrif talab etiladi</span></div>
+          </div>
+        </div>
+        <section class="card table-card">
+          <div class="toolbar">
+            <div class="search-box">
+              ${icon('search', 15)}
+              <input id="diagnosisSearch" type="search" placeholder="ICD kodi, tashxis yoki bemor..." value="${esc(state.diagnosisQuery)}" oninput="onFilterInput(this,'diagnosisQuery','diagnosisPage')">
+            </div>
+            <select onchange="setFilter('diagnosisStatus', this.value, 'diagnosisPage')" aria-label="Holat filtri">
+              <option value="all" ${state.diagnosisStatus === 'all' ? 'selected' : ''}>Barcha holatlar</option>
+              <option value="confirmed" ${state.diagnosisStatus === 'confirmed' ? 'selected' : ''}>Tasdiqlangan</option>
+              <option value="monitoring" ${state.diagnosisStatus === 'monitoring' ? 'selected' : ''}>Kuzatuvda</option>
+            </select>
+            <div class="spacer"></div>
+            <span class="text-muted" style="font-size:10.5px">${list.length} ta natija</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ICD-10</th><th>Bemor</th><th>Tashxis</th><th>Shifokor</th><th>Sana</th><th>Holat</th><th style="text-align:right">Amallar</th></tr></thead>
+              <tbody>
+                ${rows.length ? rows.map(d => {
+                  const p = patientById(d.patientId);
+                  return `
+                    <tr>
+                      <td><span class="pill blue" style="font-family:'Courier New',monospace">${esc(d.icd)}</span></td>
+                      <td><div class="table-person">${p ? avatar(p.firstName, p.lastName) : ''}<div><div class="table-person-name">${p ? esc(p.firstName + ' ' + p.lastName) : '—'}</div><div class="table-person-sub">${p ? p.id : ''}</div></div></div></td>
+                      <td style="max-width:260px"><div class="table-main">${esc(d.title)}</div><div class="table-sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px">${esc(d.description)}</div></td>
+                      <td><div class="table-main">${esc(doctorName(d.doctorId))}</div><div class="table-sub">${esc(doctorSpecialty(d.doctorId))}</div></td>
+                      <td class="nowrap">${formatDate(d.date)}</td>
+                      <td>${statusPill(d.status, 'diag')}</td>
+                      <td><div class="table-actions">
+                        <button class="icon-btn" onclick="openDiagnosisModal('${d.id}')" title="Tahrirlash">${icon('edit', 15)}</button>
+                        <button class="icon-btn danger" onclick="deleteDiagnosis('${d.id}')" title="O‘chirish">${icon('trash', 15)}</button>
+                      </div></td>
+                    </tr>
+                  `;
+                }).join('') : `<tr><td colspan="7">${emptyState('Tashxislar topilmadi', 'Filtrlarni o‘zgartirib qayta urinib ko‘ring.')}</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+          ${pagination(list.length, page, perPage, 'diagnosisPage')}
+        </section>
+      `;
+    }
+
+    /* ---------- Xizmatlar ---------- */
+    function filteredServices() {
+      let list = db.services.slice();
+      const q = state.serviceQuery.trim().toLowerCase();
+      if (q) list = list.filter(s => `${s.name} ${s.category} ${s.description}`.toLowerCase().includes(q));
+      return list;
+    }
+    function viewServices() {
+      const list = filteredServices();
+      const active = db.services.filter(s => s.active).length;
+      const avg = db.services.reduce((s, x) => s + x.price, 0) / Math.max(1, db.services.length);
+      const categories = [...new Set(db.services.map(s => s.category))].length;
+      return `
+        ${pageHead('Tibbiy xizmatlar', 'Xizmatlar', 'Klinika xizmatlari katalogi, narxlari, davomiyligi va faollik holati.', `
+          <button class="btn primary" onclick="openServiceModal()">${icon('plus', 16)} Yangi xizmat</button>
+        `)}
+        <div class="stat-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          <div class="stat-card" style="--stat-soft:#e4f3f0;--stat-color:#0f766e">
+            <div class="stat-top"><span class="stat-label">Jami xizmatlar</span><span class="stat-icon">${icon('briefcase', 18)}</span></div>
+            <div class="stat-value">${db.services.length}</div>
+            <div class="stat-meta"><span class="trend">${icon('check', 12)} ${active} ta faol</span></div>
+          </div>
+          <div class="stat-card" style="--stat-soft:#e9f1f9;--stat-color:#3b6fa8">
+            <div class="stat-top"><span class="stat-label">O‘rtacha narx</span><span class="stat-icon">${icon('wallet', 18)}</span></div>
+            <div class="stat-value" style="font-size:21px">${formatMoney(avg)}</div>
+            <div class="stat-meta"><span>xizmatlar bo‘yicha</span></div>
+          </div>
+          <div class="stat-card" style="--stat-soft:#fcf2df;--stat-color:#b37816">
+            <div class="stat-top"><span class="stat-label">Kategoriyalar</span><span class="stat-icon">${icon('grid', 18)}</span></div>
+            <div class="stat-value">${categories}</div>
+            <div class="stat-meta"><span>yo‘nalish bo‘yicha guruhlangan</span></div>
+          </div>
+        </div>
+        <div class="toolbar" style="border:1px solid var(--line);border-radius:14px;margin-bottom:16px;background:#fff">
+          <div class="search-box">
+            ${icon('search', 15)}
+            <input id="serviceSearch" type="search" placeholder="Xizmat nomi yoki kategoriyasi..." value="${esc(state.serviceQuery)}" oninput="onFilterInput(this,'serviceQuery',null)">
+          </div>
+          <div class="spacer"></div>
+          <span class="text-muted" style="font-size:10.5px">${list.length} ta xizmat</span>
+        </div>
+        ${list.length ? `<div class="service-grid">
+          ${list.map(s => `
+            <article class="service-card" style="--svc-color:${s.color};--svc-soft:${s.soft}">
+              <div class="service-top">
+                <span class="service-icon">${icon(s.icon, 18)}</span>
+                <span class="pill ${s.active ? 'green' : 'gray'}">${s.active ? 'Faol' : 'Nofaol'}</span>
+              </div>
+              <div class="service-cat">${esc(s.category)}</div>
+              <h3 class="service-name">${esc(s.name)}</h3>
+              <p class="service-desc">${esc(s.description)}</p>
+              <div class="service-bottom">
+                <div>
+                  <div class="service-price">${formatMoney(s.price).replace(' so‘m', '')}<small>so‘m</small></div>
+                  <div class="service-duration">${icon('clock', 11)} ${s.duration} daqiqa</div>
+                </div>
+                <div class="service-actions">
+                  <button class="icon-btn" onclick="toggleService('${s.id}')" title="${s.active ? 'Nofaol qilish' : 'Faollashtirish'}">${icon(s.active ? 'check' : 'x', 14)}</button>
+                  <button class="icon-btn" onclick="openServiceModal('${s.id}')" title="Tahrirlash">${icon('edit', 14)}</button>
+                  <button class="icon-btn" onclick="deleteService('${s.id}')" title="O‘chirish">${icon('trash', 14)}</button>
+                </div>
+              </div>
+            </article>
+          `).join('')}
+        </div>` : `<div class="card">${emptyState('Xizmat topilmadi', 'Qidiruv so‘zini o‘zgartirib ko‘ring.')}</div>`}
+      `;
+    }
+
+    /* ---------- Hisobotlar ---------- */
+    function viewReports() {
+      const months = [];
+      for (let i = 6; i >= 1; i--) months.push(prevMonthKey(CURRENT_MONTH, i));
+      const revenueSeries = months.map(m => ({ label: monthLabel(m), value: Math.round(revenueForMonth(m) / 1000000 * 10) / 10 }));
+      const totalRevenue = months.reduce((s, m) => s + revenueForMonth(m), 0);
+      const completed = db.appointments.filter(a => a.status === 'completed' && months.includes(monthKey(a.date)));
+      const avgCheck = completed.length ? totalRevenue / completed.length : 0;
+      const allInPeriod = db.appointments.filter(a => months.includes(monthKey(a.date)));
+      const completion = allInPeriod.length ? Math.round(completed.length / allInPeriod.length * 100) : 0;
+      const newPatients = db.patients.filter(p => monthKey(p.createdAt) === CURRENT_MONTH).length;
+
+      const last30 = db.appointments.filter(a => a.date >= addDays(TODAY, -30) && a.date <= TODAY && a.status !== 'cancelled');
+      const doctorStats = db.doctors.map(d => ({ doctor: d, count: last30.filter(a => a.doctorId === d.id).length })).sort((a, b) => b.count - a.count).slice(0, 6);
+      const maxDoc = Math.max(...doctorStats.map(x => x.count), 1);
+
+      const categoryMap = {};
+      completed.forEach(a => {
+        const svc = serviceById(a.serviceId);
+        if (!svc) return;
+        categoryMap[svc.category] = (categoryMap[svc.category] || 0) + svc.price;
+      });
+      const catColors = ['#0f766e', '#3b6fa8', '#d99021', '#7c5aa6', '#3c7f5b'];
+      const categories = Object.entries(categoryMap).sort((a, b) => b[1] - a[1]).map(([name, value], i) => ({ name, value, color: catColors[i % catColors.length] }));
+
+      const serviceRevenue = {};
+      completed.forEach(a => { serviceRevenue[a.serviceId] = (serviceRevenue[a.serviceId] || 0) + (serviceById(a.serviceId)?.price || 0); });
+      const topServices = Object.entries(serviceRevenue).sort((a, b) => b[1] - a[1]).slice(0, 5);
+
+      return `
+        ${pageHead('Tahlil va statistika', 'Hisobotlar', 'Tushum, qabul samaradorligi va shifokorlar yuklamasi bo‘yicha jamlangan tahlil.', `
+          <button class="btn" onclick="exportReportCSV()">${icon('download', 16)} Hisobotni yuklash</button>
+          <button class="btn" onclick="window.print()">${icon('print', 16)} Chop etish</button>
+        `)}
+        <div class="kpi-grid">
+          <div class="card kpi-card">
+            <div class="kpi-label">6 oylik tushum</div>
+            <div class="kpi-value">${compactMoney(totalRevenue)} <small>so‘m</small></div>
+            <div class="kpi-foot">Yakunlangan qabullar asosida</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">O‘rtacha chek</div>
+            <div class="kpi-value">${formatMoney(avgCheck).replace(' so‘m', '')} <small>so‘m</small></div>
+            <div class="kpi-foot">${completed.length} ta yakunlangan qabul</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">Bajarilish darajasi</div>
+            <div class="kpi-value">${completion}%</div>
+            <div class="kpi-foot">Bekor qilinganlar hisobga olinmagan</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">Yangi bemorlar</div>
+            <div class="kpi-value">${newPatients} <small>ta</small></div>
+            <div class="kpi-foot">Joriy oyda ro‘yxatga olingan</div>
+          </div>
+        </div>
+        <div class="report-grid">
+          <section class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Oylik tushum dinamikasi</h2>
+                <p class="card-sub">So‘nggi 6 to‘liq oy, million so‘mda</p>
+              </div>
+              <div class="chart-legend"><span><span class="legend-dot" style="background:#0f766e"></span>Tushum</span></div>
+            </div>
+            <div class="card-body">
+              ${barChartSvg(revenueSeries, { height: 235, color: '#0f766e', label: 'Oylik tushum', formatValue: v => v, formatY: v => v + ' mln' })}
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Xizmat kategoriyalari</h2>
+                <p class="card-sub">Tushumdagi ulush, 6 oy</p>
+              </div>
+            </div>
+            <div class="card-body">
+              ${categories.length ? `<div class="donut-wrap">
+                ${donutSvg(categories)}
+                <div class="donut-legend">
+                  ${categories.map(c => `<div class="donut-legend-item"><span class="donut-legend-dot" style="background:${c.color}"></span>${esc(c.name)}<b>${Math.round(c.value / Math.max(1, totalRevenue) * 100)}%</b></div>`).join('')}
+                </div>
+              </div>` : emptyState('Ma’lumot yetarli emas', 'Yakunlangan qabullar bo‘yicha tahlil shakllanadi.')}
+              <div class="insight-box">${icon('spark', 15)}<span>Eng katta ulush — <b>${esc(categories[0]?.name || '—')}</b> yo‘nalishi. Bu bo‘yicha qo‘shimcha mutaxassis jalb qilish mumkin.</span></div>
+            </div>
+          </section>
+        </div>
+        <div class="report-grid" style="grid-template-columns:1fr 1fr">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Shifokorlar yuklamasi</h2>
+                <p class="card-sub">So‘nggi 30 kundagi qabullar soni</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="bar-list">
+                ${doctorStats.map(({ doctor, count }) => `
+                  <div class="bar-row">
+                    <div class="bar-name">${esc(doctor.firstName + ' ' + doctor.lastName)}</div>
+                    <div class="bar-track"><div class="bar-fill" style="width:${Math.round(count / maxDoc * 100)}%"></div></div>
+                    <div class="bar-value">${count} ta</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+          <section class="card table-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Eng daromadli xizmatlar</h2>
+                <p class="card-sub">6 oylik tushum bo‘yicha</p>
+              </div>
+            </div>
+            <div class="table-wrap" style="margin-top:10px">
+              <table>
+                <thead><tr><th>Xizmat</th><th>Qabullar</th><th style="text-align:right">Tushum</th></tr></thead>
+                <tbody>
+                  ${topServices.map(([id, value]) => {
+                    const s = serviceById(id);
+                    const count = completed.filter(a => a.serviceId === id).length;
+                    return `<tr><td><div class="table-main">${esc(s?.name || '—')}</div><div class="table-sub">${esc(s?.category || '')}</div></td><td>${count}</td><td class="text-right nowrap"><b>${formatMoney(value)}</b></td></tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /* ---------- Sozlamalar ---------- */
+    function viewSettings() {
+      const s = db.settings;
+      return `
+        ${pageHead('Tizim', 'Sozlamalar', 'Klinika ma’lumotlari, demo ma’lumotlar va tizim parametrlarini boshqarish.', '')}
+        <div class="settings-grid">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Klinika ma’lumotlari</h2>
+                <p class="card-sub">Hisobot va hujjatlarda ko‘rinadigan asosiy ma’lumotlar</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <form onsubmit="saveSettings(event)">
+                <div class="form-grid">
+                  <div class="field"><label>Klinika nomi</label><input class="input" name="clinicName" value="${esc(s.clinicName)}" required></div>
+                  <div class="field"><label>Yuridik nomi</label><input class="input" name="legalName" value="${esc(s.legalName)}"></div>
+                  <div class="field"><label>Telefon</label><input class="input" name="phone" value="${esc(s.phone)}"></div>
+                  <div class="field"><label>Elektron pochta</label><input class="input" type="email" name="email" value="${esc(s.email)}"></div>
+                  <div class="field full"><label>Manzil</label><input class="input" name="address" value="${esc(s.address)}"></div>
+                  <div class="field full"><label>Ish vaqti</label><input class="input" name="workingHours" value="${esc(s.workingHours)}"></div>
+                </div>
+                <div class="settings-actions"><button type="submit" class="btn primary">${icon('check', 16)} Saqlash</button></div>
+              </form>
+            </div>
+          </section>
+          <div>
+            <section class="card" style="margin-bottom:16px">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Ma’lumotlarni boshqarish</h2>
+                  <p class="card-sub">Lokal ma’lumotlar bazasi bilan ishlash</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="data-action">
+                  <span class="data-icon">${icon('download', 16)}</span>
+                  <div class="data-action-main"><div class="data-action-title">JSON eksport</div><div class="data-action-sub">Barcha yozuvlarni zaxira nusxaga saqlash</div></div>
+                  <button class="btn sm" onclick="exportData()">Yuklash</button>
+                </div>
+                <div class="data-action">
+                  <span class="data-icon">${icon('upload', 16)}</span>
+                  <div class="data-action-main"><div class="data-action-title">JSON import</div><div class="data-action-sub">Oldin saqlangan zaxirani tiklash</div></div>
+                  <button class="btn sm" onclick="document.getElementById('importFile').click()">Tanlash</button>
+                  <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importData(event)">
+                </div>
+                <div class="data-action">
+                  <span class="data-icon">${icon('refresh', 16)}</span>
+                  <div class="data-action-main"><div class="data-action-title">Demo ma’lumotlarni tiklash</div><div class="data-action-sub">Barcha o‘zgarishlar o‘chiriladi</div></div>
+                  <button class="btn sm danger" onclick="resetDemo()">Tiklash</button>
+                </div>
+              </div>
+            </section>
+            <section class="card about-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Tizim haqida</h2>
+                  <p class="card-sub">Sarvoniz Clinic Management System</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="about-brand">
+                  <span class="brand-mark"></span>
+                  <div><div class="about-brand-name">Sarvoniz Clinic</div><div class="about-brand-sub">Klinika boshqaruvi</div></div>
+                </div>
+                <div class="about-list">
+                  <div><span>Versiya</span><b>1.0.0</b></div>
+                  <div><span>Arxitektura</span><b>Single Page Application</b></div>
+                  <div><span>Saqlash</span><b>LocalStorage</b></div>
+                  <div><span>Muallif</span><b>S. Nizomaddinova</b></div>
+                  <div><span>Texnologiya</span><b>HTML5 · CSS3 · JavaScript</b></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------- Modal oynalar ---------- */
+    function modalHeader(title, subtitle) {
+      return `
+        <div class="modal-head">
+          <div><h3>${title}</h3>${subtitle ? `<p>${subtitle}</p>` : ''}</div>
+          <button class="modal-close" onclick="closeModal()" aria-label="Yopish">${icon('x', 15)}</button>
+        </div>
+      `;
+    }
+    function openModal(content, size) {
+      document.getElementById('modalRoot').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal ${size || ''}" role="dialog" aria-modal="true">${content}</div>
+        </div>
+      `;
+      document.body.classList.add('modal-open');
+      setTimeout(() => {
+        const first = document.querySelector('#modalRoot input:not([type=hidden]), #modalRoot select, #modalRoot textarea');
+        if (first) first.focus();
+      }, 60);
+    }
+    function closeModal() {
+      document.getElementById('modalRoot').innerHTML = '';
+      document.body.classList.remove('modal-open');
+    }
+    function toast(message, type) {
+      const root = document.getElementById('toastRoot');
+      const el = document.createElement('div');
+      el.className = 'toast ' + (type || '');
+      el.innerHTML = `${icon(type === 'error' ? 'alert' : type === 'warn' ? 'info' : 'check', 17)}<span>${esc(message)}</span>`;
+      root.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        el.style.transition = '.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 3200);
+    }
+    function confirmDialog(title, text, buttonLabel, callback) {
+      window.__confirmCallback = callback;
+      openModal(`
+        ${modalHeader(title, 'Bu amalni tasdiqlashingiz kerak')}
+        <div class="modal-body"><div class="danger-note">${text}</div></div>
+        <div class="modal-foot">
+          <button class="btn" onclick="closeModal()">Bekor qilish</button>
+          <button class="btn danger" onclick="runConfirm()">${buttonLabel || 'Tasdiqlash'}</button>
+        </div>
+      `, 'sm');
+    }
+    function runConfirm() {
+      const cb = window.__confirmCallback;
+      window.__confirmCallback = null;
+      closeModal();
+      if (cb) cb();
+    }
+    function nextTimeValue() {
+      const d = new Date();
+      const minutes = d.getMinutes();
+      d.setMinutes(minutes < 30 ? 30 : 60, 0, 0);
+      if (d.getHours() < 8) d.setHours(9, 0, 0, 0);
+      if (d.getHours() >= 18) { d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0); }
+      return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function openAppointmentModal(id, presetPatient, presetDoctor) {
+      const a = id ? db.appointments.find(x => x.id === id) : null;
+      if (id && !a) return;
+      const patientId = a?.patientId || presetPatient || db.patients[0]?.id;
+      const doctorId = a?.doctorId || presetDoctor || db.doctors[0]?.id;
+      const serviceId = a?.serviceId || db.services.find(s => s.active)?.id;
+      const date = a?.date || TODAY;
+      const time = a?.time || nextTimeValue();
+      const status = a?.status || 'planned';
+      openModal(`
+        ${modalHeader(a ? 'Qabulni tahrirlash' : 'Yangi qabul', a ? `${a.id} · ${formatDate(a.date)}` : 'Bemor, shifokor va vaqtni tanlang')}
+        <form onsubmit="saveAppointment(event, '${id || ''}')">
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="field full"><label>Bemor <span class="req">*</span></label>
+                <select class="select" name="patientId" required>
+                  ${db.patients.map(p => `<option value="${p.id}" ${p.id === patientId ? 'selected' : ''}>${esc(p.firstName + ' ' + p.lastName)} · ${esc(p.phone)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field"><label>Shifokor <span class="req">*</span></label>
+                <select class="select" name="doctorId" id="apptDoctor" required onchange="updateAppointmentSummary()">
+                  ${db.doctors.map(d => `<option value="${d.id}" ${d.id === doctorId ? 'selected' : ''}>${esc(d.firstName + ' ' + d.lastName)} — ${esc(d.specialty)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field"><label>Xizmat <span class="req">*</span></label>
+                <select class="select" name="serviceId" id="apptService" required onchange="updateAppointmentSummary()">
+                  ${db.services.filter(s => s.active || s.id === serviceId).map(s => `<option value="${s.id}" ${s.id === serviceId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field"><label>Sana <span class="req">*</span></label><input class="input" type="date" name="date" value="${date}" required></div>
+              <div class="field"><label>Vaqt <span class="req">*</span></label><input class="input" type="time" name="time" value="${time}" required></div>
+              <div class="field"><label>Holat</label>
+                <select class="select" name="status">
+                  ${Object.entries(APPT_STATUS).map(([key, meta]) => `<option value="${key}" ${key === status ? 'selected' : ''}>${meta.label}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field"><label>Qo‘shimcha izoh</label><input class="input" name="notes" value="${esc(a?.notes || '')}" placeholder="Masalan: takroriy ko‘rik"></div>
+              <div class="full" id="apptSummary"></div>
+            </div>
+          </div>
+          <div class="modal-foot">
+            ${a ? `<button type="button" class="btn danger left" onclick="deleteAppointment('${a.id}')">${icon('trash', 15)} O‘chirish</button>` : ''}
+            <button type="button" class="btn" onclick="closeModal()">Bekor qilish</button>
+            <button type="submit" class="btn primary">${icon('check', 16)} Saqlash</button>
+          </div>
+        </form>
+      `);
+      updateAppointmentSummary();
+    }
+    function updateAppointmentSummary() {
+      const sid = document.getElementById('apptService')?.value;
+      const s = serviceById(sid);
+      const box = document.getElementById('apptSummary');
+      if (!box || !s) return;
+      box.innerHTML = `<div class="insight-box" style="margin-top:2px">${icon('info', 15)}<span><b>${esc(s.name)}</b> — ${formatMoney(s.price)}, davomiyligi ${s.duration} daqiqa. Qabul tasdiqlangach bemorga eslatma yuborish tavsiya etiladi.</span></div>`;
+    }
+    function saveAppointment(event, id) {
+      event.preventDefault();
+      const f = new FormData(event.target);
+      const data = Object.fromEntries(f.entries());
+      if (!data.patientId || !data.doctorId || !data.serviceId || !data.date || !data.time) {
+        toast('Barcha majburiy maydonlarni to‘ldiring.', 'error');
+        return;
+      }
+      if (id) {
+        const a = db.appointments.find(x => x.id === id);
+        if (!a) return;
+        Object.assign(a, data);
+        toast('Qabul ma’lumotlari yangilandi.');
+      } else {
+        const max = db.appointments.reduce((m, a) => Math.max(m, Number(a.id.replace(/\D/g, '')) || 0), 0);
+        db.appointments.push({ ...data, id: `A-${String(max + 1).padStart(3, '0')}`, createdAt: TODAY });
+        toast('Yangi qabul rejalashtirildi.');
+      }
+      saveDB();
+      closeModal();
+      render();
+    }
+    function openAppointmentView(id) {
+      const a = db.appointments.find(x => x.id === id);
+      if (!a) return;
+      const p = patientById(a.patientId);
+      const d = doctorById(a.doctorId);
+      const s = serviceById(a.serviceId);
+      openModal(`
+        ${modalHeader('Qabul tafsilotlari', `${a.id} · ${formatDate(a.date, 'long')}`)}
+        <div class="modal-body">
+          <div class="patient-hero">
+            ${p ? avatar(p.firstName, p.lastName) : ''}
+            <div>
+              <div class="patient-hero-name">${p ? esc(p.firstName + ' ' + p.lastName) : '—'}</div>
+              <div class="patient-hero-sub">${p ? `${p.id} · ${ageOf(p.birthDate)} yosh · ${esc(p.phone)}` : ''}</div>
+            </div>
+            <div style="margin-left:auto">${statusPill(a.status)}</div>
+          </div>
+          <div class="info-grid">
+            <div class="info-item"><div class="info-label">Shifokor</div><div class="info-value">${d ? esc(d.firstName + ' ' + d.lastName) : '—'}</div></div>
+            <div class="info-item"><div class="info-label">Mutaxassislik</div><div class="info-value">${d ? esc(d.specialty) : '—'}</div></div>
+            <div class="info-item"><div class="info-label">Xizmat</div><div class="info-value">${esc(s?.name || '—')}</div></div>
+            <div class="info-item"><div class="info-label">Narx</div><div class="info-value">${formatMoney(s?.price || 0)}</div></div>
+            <div class="info-item"><div class="info-label">Sana</div><div class="info-value">${formatDate(a.date, 'long')}</div></div>
+            <div class="info-item"><div class="info-label">Vaqt</div><div class="info-value">${a.time} · ${s?.duration || 30} daqiqa</div></div>
+          </div>
+          ${a.notes ? `<div class="section-mini-title">Izoh</div><div class="insight-box" style="margin-top:0">${icon('file', 15)}<span>${esc(a.notes)}</span></div>` : ''}
+        </div>
+        <div class="modal-foot">
+          ${['planned', 'ongoing'].includes(a.status) ? `<button class="btn soft left" onclick="completeAppointment('${a.id}')">${icon('check', 15)} Yakunlash</button>` : ''}
+          <button class="btn" onclick="closeModal()">Yopish</button>
+          <button class="btn primary" onclick="openAppointmentModal('${a.id}')">${icon('edit', 15)} Tahrirlash</button>
+        </div>
+      `);
+    }
+    function completeAppointment(id) {
+      const a = db.appointments.find(x => x.id === id);
+      if (!a) return;
+      a.status = 'completed';
+      saveDB();
+      closeModal();
+      render();
+      toast('Qabul yakunlangan deb belgilandi.');
+    }
+    function deleteAppointment(id) {
+      const a = db.appointments.find(x => x.id === id);
+      if (!a) return;
+      confirmDialog('Qabulni o‘chirish', `${a.id} raqamli qabul yozuvi butunlay o‘chiriladi. Bu amalni qaytarib bo‘lmaydi.`, 'O‘chirish', () => {
+        db.appointments = db.appointments.filter(x => x.id !== id);
+        saveDB();
+        render();
+        toast('Qabul o‘chirildi.');
+      });
+    }
+
+    function openPatientModal(id) {
+      const p = id ? db.patients.find(x => x.id === id) : null;
+      if (id && !p) return;
+      openModal(`
+        ${modalHeader(p ? 'Bemor kartasini tahrirlash' : 'Yangi bemor', p ? `${p.id} · ${p.phone}` : 'Bemorning asosiy ma’lumotlarini kiriting')}
+        <form onsubmit="savePatient(event, '${id || ''}')">
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="field"><label>Ism <span class="req">*</span></label><input class="input" name="firstName" value="${esc(p?.firstName || '')}" required></div>
+              <div class="field"><label>Familiya <span class="req">*</span></label><input class="input" name="lastName" value="${esc(p?.lastName || '')}" required></div>
+              <div class="field"><label>Telefon <span class="req">*</span></label><input class="input" name="phone" value="${esc(p?.phone || '+998 ')}" required></div>
+              <div class="field"><label>Tug‘ilgan sana <span class="req">*</span></label><input class="input" type="date" name="birthDate" value="${p?.birthDate || ''}" required></div>
+              <div class="field"><label>Jins</label><select class="select" name="gender"><option value="female" ${p?.gender === 'female' ? 'selected' : ''}>Ayol</option><option value="male" ${p?.gender === 'male' ? 'selected' : ''}>Erkak</option></select></div>
+              <div class="field"><label>Manzil</label><input class="input" name="address" value="${esc(p?.address || 'Urganch sh.')}"></div>
+              <div class="field full"><label>Qo‘shimcha izoh</label><textarea class="textarea" name="notes" placeholder="Allergiya, surunkali kasalliklar va boshqa muhim ma’lumotlar">${esc(p?.notes || '')}</textarea></div>
+            </div>
+          </div>
+          <div class="modal-foot">
+            ${p ? `<button type="button" class="btn danger left" onclick="deletePatient('${p.id}')">${icon('trash', 15)} O‘chirish</button>` : ''}
+            <button type="button" class="btn" onclick="closeModal()">Bekor qilish</button>
+            <button type="submit" class="btn primary">${icon('check', 16)} Saqlash</button>
+          </div>
+        </form>
+      `);
+    }
+    function savePatient(event, id) {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(event.target).entries());
+      if (id) {
+        const p = db.patients.find(x => x.id === id);
+        if (!p) return;
+        Object.assign(p, data);
+        toast('Bemor ma’lumotlari yangilandi.');
+      } else {
+        const max = db.patients.reduce((m, p) => Math.max(m, Number(p.id.replace(/\D/g, '')) || 0), 0);
+        db.patients.push({ ...data, id: `P-${String(max + 1).padStart(3, '0')}`, createdAt: TODAY });
+        toast('Yangi bemor ro‘yxatga olindi.');
+      }
+      saveDB();
+      closeModal();
+      render();
+    }
+    function openPatientView(id) {
+      const p = db.patients.find(x => x.id === id);
+      if (!p) return;
+      const dg = patientDiagnoses(id).slice(0, 4);
+      const appts = patientAppointments(id).slice(0, 4);
+      const lv = lastVisit(id);
+      openModal(`
+        ${modalHeader('Bemor kartasi', `${p.id} · Ro‘yxatga olingan ${formatDate(p.createdAt)}`)}
+        <div class="modal-body">
+          <div class="patient-hero">
+            ${avatar(p.firstName, p.lastName)}
+            <div>
+              <div class="patient-hero-name">${esc(p.firstName + ' ' + p.lastName)}</div>
+              <div class="patient-hero-sub">${ageOf(p.birthDate)} yosh · ${p.gender === 'female' ? 'ayol' : 'erkak'} · ${esc(p.phone)}</div>
+            </div>
+            <div style="margin-left:auto;display:flex;gap:6px">
+              <button class="btn sm" onclick="openPatientModal('${p.id}')">${icon('edit', 14)} Tahrirlash</button>
+            </div>
+          </div>
+          <div class="info-grid">
+            <div class="info-item"><div class="info-label">Tug‘ilgan sana</div><div class="info-value">${formatDate(p.birthDate, 'long')}</div></div>
+            <div class="info-item"><div class="info-label">Oxirgi tashrif</div><div class="info-value">${lv ? formatDate(lv.date, 'long') : 'Tashrif yo‘q'}</div></div>
+            <div class="info-item"><div class="info-label">Manzil</div><div class="info-value">${esc(p.address)}</div></div>
+            <div class="info-item"><div class="info-label">Tashxislar soni</div><div class="info-value">${patientDiagnoses(id).length} ta yozuv</div></div>
+          </div>
+          ${p.notes ? `<div class="insight-box" style="margin-top:14px">${icon('alert', 15)}<span>${esc(p.notes)}</span></div>` : ''}
+          <div class="section-mini-title"><span>Tashxislar</span><button class="card-link" onclick="openDiagnosisModal(null,'${p.id}')">+ Qo‘shish</button></div>
+          <div class="mini-list">
+            ${dg.length ? dg.map(d => `
+              <div class="mini-item">
+                <span class="pill blue" style="font-family:'Courier New',monospace">${esc(d.icd)}</span>
+                <div class="mini-item-main"><div class="mini-item-title">${esc(d.title)}</div><div class="mini-item-sub">${esc(doctorName(d.doctorId))} · ${formatDate(d.date)}</div></div>
+                ${statusPill(d.status, 'diag')}
+              </div>
+            `).join('') : '<div class="text-muted" style="font-size:10.5px;padding:4px 0">Tashxis yozuvlari mavjud emas.</div>'}
+          </div>
+          <div class="section-mini-title"><span>So‘nggi qabullar</span><button class="card-link" onclick="openAppointmentModal(null,'${p.id}')">+ Qabul</button></div>
+          <div class="mini-list">
+            ${appts.length ? appts.map(a => `
+              <div class="mini-item">
+                <div class="mini-item-main"><div class="mini-item-title">${esc(serviceName(a.serviceId))}</div><div class="mini-item-sub">${esc(doctorName(a.doctorId))} · ${formatDate(a.date)}</div></div>
+                <div class="mini-item-time">${a.time}</div>
+                ${statusPill(a.status)}
+              </div>
+            `).join('') : '<div class="text-muted" style="font-size:10.5px;padding:4px 0">Qabullar mavjud emas.</div>'}
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn" onclick="closeModal()">Yopish</button>
+          <button class="btn soft" onclick="openAppointmentModal(null,'${p.id}')">${icon('calendar', 15)} Qabulga yozish</button>
+          <button class="btn primary" onclick="openDiagnosisModal(null,'${p.id}')">${icon('plus', 15)} Tashxis</button>
+        </div>
+      `, 'lg');
+    }
+    function deletePatient(id) {
+      const p = db.patients.find(x => x.id === id);
+      if (!p) return;
+      confirmDialog('Bemorni o‘chirish', `${esc(p.firstName + ' ' + p.lastName)} kartasi, unga tegishli qabullar va tashxislar butunlay o‘chiriladi.`, 'O‘chirish', () => {
+        db.patients = db.patients.filter(x => x.id !== id);
+        db.appointments = db.appointments.filter(x => x.patientId !== id);
+        db.diagnoses = db.diagnoses.filter(x => x.patientId !== id);
+        saveDB();
+        render();
+        toast('Bemor va tegishli yozuvlar o‘chirildi.');
+      });
+    }
+
+    function openDoctorModal(id) {
+      const d = id ? db.doctors.find(x => x.id === id) : null;
+      if (id && !d) return;
+      const specialties = ['Kardiolog', 'Nevrolog', 'Pediatr', 'Travmatolog', 'Endokrinolog', 'Stomatolog', 'Dermatolog', 'Terapevt', 'Ginekolog', 'UZI diagnostikasi'];
+      openModal(`
+        ${modalHeader(d ? 'Shifokor ma’lumotlarini tahrirlash' : 'Yangi shifokor', d ? `${d.id} · ${d.specialty}` : 'Mutaxassisning asosiy ma’lumotlarini kiriting')}
+        <form onsubmit="saveDoctor(event, '${id || ''}')">
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="field"><label>Ism <span class="req">*</span></label><input class="input" name="firstName" value="${esc(d?.firstName || '')}" required></div>
+              <div class="field"><label>Familiya <span class="req">*</span></label><input class="input" name="lastName" value="${esc(d?.lastName || '')}" required></div>
+              <div class="field"><label>Mutaxassislik <span class="req">*</span></label>
+                <select class="select" name="specialty" required>
+                  ${specialties.map(s => `<option value="${s}" ${d?.specialty === s ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field"><label>Xona</label><input class="input" name="room" value="${esc(d?.room || '')}" placeholder="201"></div>
+              <div class="field"><label>Tajriba (yil)</label><input class="input" type="number" min="0" max="60" name="experience" value="${d?.experience ?? 5}"></div>
+              <div class="field"><label>Reyting</label><input class="input" type="number" min="0" max="5" step="0.1" name="rating" value="${d?.rating ?? 4.8}"></div>
+              <div class="field"><label>Telefon</label><input class="input" name="phone" value="${esc(d?.phone || '+998 ')}"></div>
+              <div class="field"><label>Elektron pochta</label><input class="input" type="email" name="email" value="${esc(d?.email || '')}"></div>
+              <div class="field"><label>Ish jadvali</label><input class="input" name="schedule" value="${esc(d?.schedule || 'Dush–Juma, 09:00–17:00')}"></div>
+              <div class="field"><label>Holat</label><select class="select" name="status"><option value="active" ${d?.status !== 'leave' ? 'selected' : ''}>Faol</option><option value="leave" ${d?.status === 'leave' ? 'selected' : ''}>Ta’tilda</option></select></div>
+            </div>
+          </div>
+          <div class="modal-foot">
+            ${d ? `<button type="button" class="btn danger left" onclick="deleteDoctor('${d.id}')">${icon('trash', 15)} O‘chirish</button>` : ''}
+            <button type="button" class="btn" onclick="closeModal()">Bekor qilish</button>
+            <button type="submit" class="btn primary">${icon('check', 16)} Saqlash</button>
+          </div>
+        </form>
+      `);
+    }
+    function saveDoctor(event, id) {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(event.target).entries());
+      data.experience = Number(data.experience) || 0;
+      data.rating = Number(data.rating) || 0;
+      if (id) {
+        const d = db.doctors.find(x => x.id === id);
+        if (!d) return;
+        Object.assign(d, data);
+        toast('Shifokor ma’lumotlari yangilandi.');
+      } else {
+        const max = db.doctors.reduce((m, d) => Math.max(m, Number(d.id.replace(/\D/g, '')) || 0), 0);
+        db.doctors.push({ ...data, id: `D-${String(max + 1).padStart(2, '0')}` });
+        toast('Yangi shifokor qo‘shildi.');
+      }
+      saveDB();
+      closeModal();
+      render();
+    }
+    function deleteDoctor(id) {
+      const d = db.doctors.find(x => x.id === id);
+      if (!d) return;
+      const related = db.appointments.filter(a => a.doctorId === id).length;
+      confirmDialog('Shifokorni o‘chirish', `${esc(d.firstName + ' ' + d.lastName)} va unga bog‘langan ${related} ta qabul hamda tegishli tashxislar o‘chiriladi.`, 'O‘chirish', () => {
+        db.doctors = db.doctors.filter(x => x.id !== id);
+        db.appointments = db.appointments.filter(x => x.doctorId !== id);
+        db.diagnoses = db.diagnoses.filter(x => x.doctorId !== id);
+        saveDB();
+        render();
+        toast('Shifokor o‘chirildi.');
+      });
+    }
+
+    function openDiagnosisModal(id, presetPatient) {
+      const d = id ? db.diagnoses.find(x => x.id === id) : null;
+      if (id && !d) return;
+      const patientId = d?.patientId || presetPatient || db.patients[0]?.id;
+      const doctorId = d?.doctorId || db.doctors[0]?.id;
+      const icdList = ['I10', 'E11.9', 'J06.9', 'M54.5', 'K29.7', 'I25.1', 'G43.9', 'L20.9', 'N39.0', 'J45.9', 'E03.9', 'M17.1', 'K21.0', 'H10.9', 'F41.1', 'D50.9', 'I48.9', 'M79.1', 'N20.0', 'J18.9'];
+      openModal(`
+        ${modalHeader(d ? 'Tashxisni tahrirlash' : 'Yangi tashxis', d ? `${d.id} · ${d.icd}` : 'Bemor va shifokorni tanlab, tashxisni kiriting')}
+        <form onsubmit="saveDiagnosis(event, '${id || ''}')">
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="field full"><label>Bemor <span class="req">*</span></label>
+                <select class="select" name="patientId" required>
+                  ${db.patients.map(p => `<option value="${p.id}" ${p.id === patientId ? 'selected' : ''}>${esc(p.firstName + ' ' + p.lastName)} · ${esc(p.phone)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field"><label>Shifokor <span class="req">*</span></label>
+                <select class="select" name="doctorId" required>
+                  ${db.doctors.map(x => `<option value="${x.id}" ${x.id === doctorId ? 'selected' : ''}>${esc(x.firstName + ' ' + x.lastName)} — ${esc(x.specialty)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field"><label>ICD-10 kodi <span class="req">*</span></label>
+                <input class="input" name="icd" list="icdList" value="${esc(d?.icd || '')}" placeholder="I10" required>
+                <datalist id="icdList">${icdList.map(x => `<option value="${x}"></option>`).join('')}</datalist>
+              </div>
+              <div class="field full"><label>Tashxis nomi <span class="req">*</span></label><input class="input" name="title" value="${esc(d?.title || '')}" placeholder="Masalan: Arterial gipertenziya" required></div>
+              <div class="field"><label>Sana <span class="req">*</span></label><input class="input" type="date" name="date" value="${d?.date || TODAY}" required></div>
+              <div class="field"><label>Holat</label><select class="select" name="status"><option value="confirmed" ${d?.status !== 'monitoring' ? 'selected' : ''}>Tasdiqlangan</option><option value="monitoring" ${d?.status === 'monitoring' ? 'selected' : ''}>Kuzatuvda</option></select></div>
+              <div class="field full"><label>Izoh</label><textarea class="textarea" name="description" placeholder="Tekshiruv natijalari, tavsiyalar...">${esc(d?.description || '')}</textarea></div>
+            </div>
+          </div>
+          <div class="modal-foot">
+            ${d ? `<button type="button" class="btn danger left" onclick="deleteDiagnosis('${d.id}')">${icon('trash', 15)} O‘chirish</button>` : ''}
+            <button type="button" class="btn" onclick="closeModal()">Bekor qilish</button>
+            <button type="submit" class="btn primary">${icon('check', 16)} Saqlash</button>
+          </div>
+        </form>
+      `);
+    }
+    function saveDiagnosis(event, id) {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(event.target).entries());
+      if (id) {
+        const d = db.diagnoses.find(x => x.id === id);
+        if (!d) return;
+        Object.assign(d, data);
+        toast('Tashxis yozuvi yangilandi.');
+      } else {
+        const max = db.diagnoses.reduce((m, d) => Math.max(m, Number(d.id.replace(/\D/g, '')) || 0), 0);
+        db.diagnoses.push({ ...data, id: `T-${String(max + 1).padStart(3, '0')}` });
+        toast('Yangi tashxis qo‘shildi.');
+      }
+      saveDB();
+      closeModal();
+      render();
+    }
+    function deleteDiagnosis(id) {
+      const d = db.diagnoses.find(x => x.id === id);
+      if (!d) return;
+      confirmDialog('Tashxisni o‘chirish', `${d.icd} — ${esc(d.title)} yozuvi butunlay o‘chiriladi.`, 'O‘chirish', () => {
+        db.diagnoses = db.diagnoses.filter(x => x.id !== id);
+        saveDB();
+        render();
+        toast('Tashxis o‘chirildi.');
+      });
+    }
+
+    function openServiceModal(id) {
+      const s = id ? db.services.find(x => x.id === id) : null;
+      if (id && !s) return;
+      const icons = [['stethoscope', 'Terapevt'], ['heart', 'Kardiologiya'], ['brain', 'Nevrologiya'], ['flask', 'Laboratoriya'], ['scan', 'Diagnostika'], ['tooth', 'Stomatologiya'], ['bone', 'Travmatologiya'], ['shield', 'Dermatologiya'], ['activity', 'Funksional diagnostika'], ['baby', 'Pediatriya']];
+      const categories = ['Konsultatsiya', 'Diagnostika', 'Laboratoriya', 'Terapiya', 'Stomatologiya'];
+      openModal(`
+        ${modalHeader(s ? 'Xizmatni tahrirlash' : 'Yangi xizmat', s ? `${s.id} · ${s.category}` : 'Xizmat nomi, narxi va davomiyligini kiriting')}
+        <form onsubmit="saveService(event, '${id || ''}')">
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="field full"><label>Xizmat nomi <span class="req">*</span></label><input class="input" name="name" value="${esc(s?.name || '')}" required></div>
+              <div class="field"><label>Kategoriya</label><select class="select" name="category">${categories.map(c => `<option value="${c}" ${s?.category === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+              <div class="field"><label>Belgi (ikonka)</label><select class="select" name="icon">${icons.map(([key, label]) => `<option value="${key}" ${s?.icon === key ? 'selected' : ''}>${label}</option>`).join('')}</select></div>
+              <div class="field"><label>Narx (so‘m) <span class="req">*</span></label><input class="input" type="number" min="0" step="1000" name="price" value="${s?.price ?? 100000}" required></div>
+              <div class="field"><label>Davomiyligi (daqiqa)</label><input class="input" type="number" min="5" max="240" step="5" name="duration" value="${s?.duration ?? 30}"></div>
+              <div class="field full"><label>Tavsif</label><textarea class="textarea" name="description" placeholder="Xizmat haqida qisqa ma’lumot">${esc(s?.description || '')}</textarea></div>
+              <div class="field full"><label><input type="checkbox" name="active" ${s?.active !== false ? 'checked' : ''}> Xizmat faol</label></div>
+            </div>
+          </div>
+          <div class="modal-foot">
+            ${s ? `<button type="button" class="btn danger left" onclick="deleteService('${s.id}')">${icon('trash', 15)} O‘chirish</button>` : ''}
+            <button type="button" class="btn" onclick="closeModal()">Bekor qilish</button>
+            <button type="submit" class="btn primary">${icon('check', 16)} Saqlash</button>
+          </div>
+        </form>
+      `);
+    }
+    function saveService(event, id) {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(event.target).entries());
+      data.price = Number(data.price) || 0;
+      data.duration = Number(data.duration) || 30;
+      data.active = event.target.elements.active.checked;
+      const palette = { heart: ['#b44a4a', '#fbeaea'], brain: ['#7c5aa6', '#f1ebf8'], flask: ['#3c7f5b', '#e5f2e7'], scan: ['#3b6fa8', '#e9f1f9'], tooth: ['#3b6fa8', '#e9f1f9'], bone: ['#9b6418', '#f8ecda'], shield: ['#9b6418', '#f8ecda'], activity: ['#3b6fa8', '#e9f1f9'], baby: ['#3b6fa8', '#e9f1f9'], stethoscope: ['#0f766e', '#e4f3f0'] };
+      const colors = palette[data.icon] || palette.stethoscope;
+      data.color = colors[0]; data.soft = colors[1];
+      if (id) {
+        const s = db.services.find(x => x.id === id);
+        if (!s) return;
+        Object.assign(s, data);
+        toast('Xizmat ma’lumotlari yangilandi.');
+      } else {
+        const max = db.services.reduce((m, s) => Math.max(m, Number(s.id.replace(/\D/g, '')) || 0), 0);
+        db.services.push({ ...data, id: `S-${String(max + 1).padStart(2, '0')}` });
+        toast('Yangi xizmat qo‘shildi.');
+      }
+      saveDB();
+      closeModal();
+      render();
+    }
+    function toggleService(id) {
+      const s = db.services.find(x => x.id === id);
+      if (!s) return;
+      s.active = !s.active;
+      saveDB();
+      render();
+      toast(`Xizmat ${s.active ? 'faollashtirildi' : 'nofaol qilindi'}.`);
+    }
+    function deleteService(id) {
+      const s = db.services.find(x => x.id === id);
+      if (!s) return;
+      if (db.appointments.some(a => a.serviceId === id)) {
+        toast('Bu xizmatga bog‘langan qabullar mavjud. O‘chirish o‘rniga uni nofaol qiling.', 'warn');
+        return;
+      }
+      confirmDialog('Xizmatni o‘chirish', `${esc(s.name)} xizmati katalogdan o‘chiriladi.`, 'O‘chirish', () => {
+        db.services = db.services.filter(x => x.id !== id);
+        saveDB();
+        render();
+        toast('Xizmat o‘chirildi.');
+      });
+    }
+
+    function saveSettings(event) {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(event.target).entries());
+      db.settings = { ...db.settings, ...data };
+      saveDB();
+      toast('Sozlamalar saqlandi.');
+      render();
+    }
+    function resetDemo() {
+      confirmDialog('Demo ma’lumotlarni tiklash', 'Barcha qo‘shilgan bemorlar, qabullar va tashxislar o‘chirilib, boshlang‘ich demo ma’lumotlar qayta yuklanadi.', 'Tiklash', resetDB);
+    }
+
+    /* ---------- Eksport / import ---------- */
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function csvCell(value) {
+      const s = String(value == null ? '' : value).replace(/"/g, '""');
+      return `"${s}"`;
+    }
+    function csvDownload(filename, rows) {
+      const body = rows.map(row => row.map(csvCell).join(';')).join('\r\n');
+      downloadFile(filename, '\uFEFF' + body, 'text/csv;charset=utf-8');
+      toast('CSV fayl yuklab olindi.');
+    }
+    function exportAppointmentsCSV() {
+      const rows = [['ID', 'Bemor', 'Telefon', 'Shifokor', 'Xizmat', 'Sana', 'Vaqt', 'Holat', 'Narx']];
+      filteredAppointments().forEach(a => rows.push([a.id, patientName(a.patientId), patientById(a.patientId)?.phone || '', doctorName(a.doctorId), serviceName(a.serviceId), a.date, a.time, APPT_STATUS[a.status]?.label || a.status, serviceById(a.serviceId)?.price || 0]));
+      csvDownload(`sarvoniz-qabullar-${TODAY}.csv`, rows);
+    }
+    function exportPatientsCSV() {
+      const rows = [['ID', 'Ism', 'Familiya', 'Telefon', 'Tug‘ilgan sana', 'Jins', 'Manzil', 'Ro‘yxatga olingan']];
+      filteredPatients().forEach(p => rows.push([p.id, p.firstName, p.lastName, p.phone, p.birthDate, p.gender === 'female' ? 'Ayol' : 'Erkak', p.address, p.createdAt]));
+      csvDownload(`sarvoniz-bemorlar-${TODAY}.csv`, rows);
+    }
+    function exportDiagnosesCSV() {
+      const rows = [['ID', 'ICD-10', 'Tashxis', 'Bemor', 'Shifokor', 'Sana', 'Holat', 'Izoh']];
+      filteredDiagnoses().forEach(d => rows.push([d.id, d.icd, d.title, patientName(d.patientId), doctorName(d.doctorId), d.date, DIAG_STATUS[d.status]?.label || d.status, d.description]));
+      csvDownload(`sarvoniz-tashxislar-${TODAY}.csv`, rows);
+    }
+    function exportDashboardCSV() {
+      const rows = [['Sarvoniz Clinic — bugungi ko‘rsatkichlar'], ['Sana', TODAY], [], ['Ko‘rsatkich', 'Qiymat']];
+      rows.push(['Jami bemorlar', db.patients.length], ['Faol shifokorlar', db.doctors.filter(d => d.status === 'active').length], ['Bugungi qabullar', db.appointments.filter(a => a.date === TODAY).length], ['30 kunlik tushum', revenueBetween(addDays(TODAY, -29), TODAY)]);
+      rows.push([], ['Bugungi qabullar'], ['Vaqt', 'Bemor', 'Shifokor', 'Xizmat', 'Holat']);
+      db.appointments.filter(a => a.date === TODAY).sort((a, b) => a.time.localeCompare(b.time)).forEach(a => rows.push([a.time, patientName(a.patientId), doctorName(a.doctorId), serviceName(a.serviceId), APPT_STATUS[a.status]?.label || a.status]));
+      csvDownload(`sarvoniz-dashboard-${TODAY}.csv`, rows);
+    }
+    function exportReportCSV() {
+      const months = [];
+      for (let i = 6; i >= 1; i--) months.push(prevMonthKey(CURRENT_MONTH, i));
+      const rows = [['Sarvoniz Clinic — 6 oylik hisobot'], ['Sana', TODAY], [], ['Oy', 'Tushum (so‘m)', 'Yakunlangan qabullar']];
+      months.forEach(m => rows.push([monthLabel(m), revenueForMonth(m), db.appointments.filter(a => monthKey(a.date) === m && a.status === 'completed').length]));
+      rows.push([], ['Shifokor', 'So‘nggi 30 kundagi qabullar']);
+      db.doctors.forEach(d => rows.push([`${d.firstName} ${d.lastName}`, db.appointments.filter(a => a.doctorId === d.id && a.date >= addDays(TODAY, -30) && a.status !== 'cancelled').length]));
+      csvDownload(`sarvoniz-hisobot-${TODAY}.csv`, rows);
+    }
+    function exportData() {
+      downloadFile(`sarvoniz-clinic-backup-${TODAY}.json`, JSON.stringify(db, null, 2), 'application/json;charset=utf-8');
+      toast('JSON zaxira nusxasi yuklab olindi.');
+    }
+    function importData(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!parsed || !Array.isArray(parsed.patients) || !Array.isArray(parsed.doctors) || !Array.isArray(parsed.appointments)) throw new Error('noto‘g‘ri format');
+          db = parsed;
+          saveDB();
+          closeModal();
+          render();
+          toast('Ma’lumotlar muvaffaqiyatli import qilindi.');
+        } catch (e) {
+          toast('Fayl formati noto‘g‘ri. Sarvoniz Clinic JSON zaxirasini tanlang.', 'error');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    /* ---------- Global qidiruv va bildirishnomalar ---------- */
+    function globalSearch(value) {
+      const q = String(value || '').trim().toLowerCase();
+      const box = document.getElementById('searchResults');
+      if (!q) { box.classList.remove('open'); box.innerHTML = ''; return; }
+      const patients = db.patients.filter(p => `${p.firstName} ${p.lastName} ${p.phone}`.toLowerCase().includes(q)).slice(0, 4);
+      const doctors = db.doctors.filter(d => `${d.firstName} ${d.lastName} ${d.specialty}`.toLowerCase().includes(q)).slice(0, 3);
+      const services = db.services.filter(s => `${s.name} ${s.category}`.toLowerCase().includes(q)).slice(0, 3);
+      let html = '';
+      if (patients.length) {
+        html += `<div class="search-group-label">Bemorlar</div>` + patients.map(p => `
+          <button class="search-result" onclick="closeSearch(); openPatientView('${p.id}')">
+            ${avatar(p.firstName, p.lastName)}
+            <span><span class="search-result-title">${esc(p.firstName + ' ' + p.lastName)}</span><span class="search-result-sub" style="display:block">${esc(p.phone)} · ${p.id}</span></span>
+          </button>`).join('');
+      }
+      if (doctors.length) {
+        html += `<div class="search-group-label">Shifokorlar</div>` + doctors.map(d => `
+          <button class="search-result" onclick="closeSearch(); openDoctorModal('${d.id}')">
+            ${avatar(d.firstName, d.lastName)}
+            <span><span class="search-result-title">${esc(d.firstName + ' ' + d.lastName)}</span><span class="search-result-sub" style="display:block">${esc(d.specialty)} · ${d.room}-xona</span></span>
+          </button>`).join('');
+      }
+      if (services.length) {
+        html += `<div class="search-group-label">Xizmatlar</div>` + services.map(s => `
+          <button class="search-result" onclick="closeSearch(); openServiceModal('${s.id}')">
+            <span class="avatar square" style="--av-bg:${s.soft};--av-fg:${s.color}">${icon(s.icon, 15)}</span>
+            <span><span class="search-result-title">${esc(s.name)}</span><span class="search-result-sub" style="display:block">${formatMoney(s.price)}</span></span>
+          </button>`).join('');
+      }
+      box.innerHTML = html || `<div class="search-empty">Hech narsa topilmadi. Boshqa so‘z bilan urinib ko‘ring.</div>`;
+      box.classList.add('open');
+    }
+    function closeSearch() {
+      const box = document.getElementById('searchResults');
+      if (box) { box.classList.remove('open'); box.innerHTML = ''; }
+    }
+    function renderNotifications() {
+      const panel = document.getElementById('notifPanel');
+      if (!panel) return;
+      const upcoming = db.appointments.filter(a => a.date === TODAY && a.status === 'planned').sort((a, b) => a.time.localeCompare(b.time)).slice(0, 3);
+      const monitoring = db.diagnoses.filter(d => d.status === 'monitoring').slice(0, 1);
+      let items = upcoming.map(a => {
+        const p = patientById(a.patientId);
+        return `<div class="notif-item"><span class="notif-icon">${icon('calendar', 15)}</span><div><div class="notif-text"><b>${a.time}</b> — ${p ? esc(p.firstName + ' ' + p.lastName) : 'Bemor'} qabuli</div><div class="notif-time">${esc(serviceName(a.serviceId))}</div></div></div>`;
+      }).join('');
+      if (monitoring.length) {
+        const d = monitoring[0];
+        items += `<div class="notif-item"><span class="notif-icon warn">${icon('activity', 15)}</span><div><div class="notif-text"><b>Kuzatuv:</b> ${esc(d.title)}</div><div class="notif-time">${esc(patientName(d.patientId))} · takroriy ko‘rik</div></div></div>`;
+      }
+      panel.innerHTML = `
+        <div class="notif-head"><strong>Bildirishnomalar</strong><span onclick="markNotificationsRead()" style="cursor:pointer">O‘qilgan qilish</span></div>
+        ${items || `<div class="search-empty">Yangi bildirishnoma yo‘q.</div>`}
+      `;
+      panel.classList.toggle('open', !!state.notifOpen);
+      const dot = document.querySelector('.notif-dot');
+      if (dot) dot.style.display = state.notifRead ? 'none' : 'block';
+    }
+    function toggleNotifications(event) {
+      if (event) event.stopPropagation();
+      state.notifOpen = !state.notifOpen;
+      state.notifRead = true;
+      closeSearch();
+      renderNotifications();
+    }
+    function markNotificationsRead() {
+      state.notifRead = true;
+      renderNotifications();
+      toast('Bildirishnomalar o‘qilgan deb belgilandi.');
+    }
+
+    /* ---------- Ishga tushirish ---------- */
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        document.getElementById('globalSearch')?.focus();
+      }
+      if (e.key === 'Escape') {
+        closeModal();
+        closeSearch();
+        state.notifOpen = false;
+        renderNotifications();
+        toggleSidebar(false);
+      }
+    });
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.topbar-search')) closeSearch();
+      if (!e.target.closest('.notif-wrap')) {
+        state.notifOpen = false;
+        renderNotifications();
+      }
+    });
+    window.addEventListener('hashchange', () => {
+      const v = currentViewFromHash();
+      if (v !== state.view) {
+        state.view = v;
+        render();
+      }
+    });
+    (function init() {
+      state.view = currentViewFromHash();
+      if (!location.hash || !VALID_VIEWS.includes(location.hash.slice(1))) history.replaceState(null, '', '#' + state.view);
+      document.title = `${VIEW_TITLES[state.view]} — Sarvoniz Clinic`;
+      render();
+    })();
+  </script>
+</body>
+</html>
