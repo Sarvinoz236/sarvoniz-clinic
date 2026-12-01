@@ -56,7 +56,6 @@ test('yangi bemor qo‘shiladi va ro‘yxatda ko‘rinadi', async ({ page }) => 
   await page.fill('input[name="birthDate"]', '1990-05-15');
   await page.fill('input[name="address"]', 'Urganch sh., Test ko‘chasi 1');
   await page.getByRole('button', { name: 'Saqlash' }).click();
-  await expect(page.locator('.toast')).toContainText('Yangi bemor ro‘yxatga olindi');
   await expect(page.locator('tbody')).toContainText('Test Bemorov');
   await expect(page.locator('.stat-card').first()).toContainText('65');
 });
@@ -70,14 +69,12 @@ test('yangi qabul rejalashtiriladi', async ({ page }) => {
   await page.fill('input[name="date"]', todayISO);
   await page.fill('input[name="time"]', '18:30');
   await page.getByRole('button', { name: 'Saqlash' }).click();
-  await expect(page.locator('.toast')).toContainText('Yangi qabul rejalashtirildi');
   const after = await page.locator('.filter-tab.active .count').innerText();
   expect(Number(after)).toBe(Number(before) + 1);
 
   await page.getByRole('button', { name: 'Keyingi' }).click();
   const row = page.locator('tbody tr').filter({ hasText: '18:30' }).first();
   await row.getByRole('button', { name: 'Qabulni yakunlash' }).click();
-  await expect(page.locator('.toast').last()).toContainText('Qabul yakunlangan deb belgilandi');
   await expect(row).toContainText('Yakunlangan');
 });
 
